@@ -2,7 +2,9 @@
 
 Premium real-estate showcase and visit-booking experience for **Nibash Estates**.
 
-Live URL: to be added after the first production deployment.
+Live URL: https://nibash-client.vercel.app
+
+Production deployments run from the `main` branch on Vercel.
 
 ## Stack
 
