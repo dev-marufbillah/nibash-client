@@ -145,6 +145,12 @@ export function Header({ brand = brandConfig }: HeaderProps) {
               <Search className="h-[18px] w-[18px]" aria-hidden />
               <span className="hidden lg:inline">Search</span>
             </button>
+            <Link
+              href="/profile"
+              className="hidden text-[11px] font-semibold tracking-[0.3em] uppercase underline-offset-4 transition-colors hover:text-bronze hover:underline xl:inline"
+            >
+              Login
+            </Link>
             <a
               href="#newsletter"
               className="hidden text-[11px] font-semibold tracking-[0.3em] uppercase underline-offset-4 transition-colors hover:text-bronze hover:underline xl:inline"
