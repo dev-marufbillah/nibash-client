@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { Suspense, useEffect, useState } from "react";
 import { useParams } from "next/navigation";
 import { AdminGuard } from "@/components/admin/admin-guard";
 import { PropertyForm, type PropertyFormValues } from "@/components/admin/property-form";
@@ -61,10 +61,21 @@ function EditPropertyContent() {
   );
 }
 
+// Real-time admin data: render this dynamic route on demand (Cache Components).
+export const instant = false;
+
 export default function EditPropertyPage() {
   return (
     <AdminGuard>
-      <EditPropertyContent />
+      <Suspense
+        fallback={
+          <p className="text-sm text-ink/60" role="status">
+            Loading property…
+          </p>
+        }
+      >
+        <EditPropertyContent />
+      </Suspense>
     </AdminGuard>
   );
 }
