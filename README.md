@@ -1,0 +1,42 @@
+# Nibash Estates — Client
+
+Premium real-estate showcase and visit-booking experience for **Nibash Estates**.
+
+Live URL: to be added after the first production deployment.
+
+## Stack
+
+Next.js (App Router) · TypeScript · Tailwind CSS · shadcn/ui-style components · Motion · Lenis · React Hook Form + Zod · Recharts · Sonner · Better Auth client SDK
+
+## Local setup
+
+Requirements: Node.js 20.9+.
+
+```bash
+cp .env.example .env.local
+npm install
+npm run dev
+```
+
+Open http://localhost:3000.
+
+## Environment variables
+
+Public values only (see `.env.example`):
+
+- `NEXT_PUBLIC_SITE_URL`
+- `NEXT_PUBLIC_API_URL`
+
+All secrets live in the server repository's environment.
+
+## Sample content
+
+Taglines, sample contact details and the opening copy are editable demo content. They are controlled by `src/config/brand.ts` today and by Admin Site Content after that phase ships.
+
+## Media credits
+
+No external photography is bundled yet. Property imagery will be added from free-license sources (Unsplash/Pexels) with credits recorded here.
+
+## License
+
+Private project. All rights reserved.
