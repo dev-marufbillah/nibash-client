@@ -1,6 +1,8 @@
 import type { Metadata } from "next";
 import { Fraunces, Manrope } from "next/font/google";
 import type { ReactNode } from "react";
+import { Preloader } from "@/components/home/preloader";
+import { FloatingActions } from "@/components/home/floating-actions";
 import { Footer } from "@/components/layout/footer";
 import { Header } from "@/components/layout/header";
 import { SmoothScroll } from "@/components/motion/smooth-scroll";
@@ -57,9 +59,11 @@ export default function RootLayout({ children }: { children: ReactNode }) {
       <body className="min-h-full bg-background font-sans text-foreground antialiased">
         <SmoothScroll>
           <Providers>
+            <Preloader />
             <Header />
             <main>{children}</main>
             <Footer />
+            <FloatingActions />
           </Providers>
         </SmoothScroll>
       </body>

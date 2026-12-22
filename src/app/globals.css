@@ -114,3 +114,53 @@
     scroll-behavior: auto !important;
   }
 }
+
+
+@keyframes hero-zoom {
+  from { transform: scale(1.02); }
+  to { transform: scale(1.12); }
+}
+
+.hero-zoom {
+  animation: hero-zoom 18s ease-in-out infinite alternate;
+  will-change: transform;
+}
+
+@keyframes page-in {
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.page-in {
+  animation: page-in 0.45s ease-out both;
+}
+
+.nibash-pin {
+  background: transparent;
+  border: 0;
+}
+
+.nibash-pin span {
+  display: flex;
+  width: 34px;
+  height: 34px;
+  align-items: center;
+  justify-content: center;
+  border: 2px solid #f6f1e8;
+  border-radius: 50% 50% 50% 0;
+  background: var(--bronze);
+  box-shadow: 0 10px 24px rgba(16, 22, 19, 0.35);
+  transform: rotate(-45deg);
+}
+
+.nibash-pin span b {
+  color: #101613;
+  font-size: 12px;
+  font-weight: 700;
+  transform: rotate(45deg);
+}
+
+.leaflet-container {
+  font-family: var(--font-sans);
+  background: var(--secondary);
+}

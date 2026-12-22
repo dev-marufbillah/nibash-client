@@ -37,7 +37,7 @@ Taglines, sample contact details and the opening copy are editable demo content.
 
 ## Media credits
 
-No external photography is bundled yet. Property imagery will be added from free-license sources (Unsplash/Pexels) with credits recorded here.
+Home-page photography: Unsplash contributors (free license) — images.unsplash.com. Property imagery managed by the database/Site Content will keep its credits here. Sample launch copy on the home page is temporary placeholder content until Phase 5 loads published properties from the database.
 
 ## License
 
