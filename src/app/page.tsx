@@ -12,6 +12,7 @@ import {
   type MapPoint,
 } from "@/config/home-content";
 import { getFeaturedProperties, type Property } from "@/lib/properties";
+import { getSiteContent, splitLines } from "@/lib/site-content";
 
 /**
  * Phase 5: the database (via the property API) is the source of truth.
@@ -50,6 +51,27 @@ function toMapPoints(apiProperties: Property[]): MapPoint[] {
   return points.length > 0 ? points : mapPoints;
 }
 
+async function HeroFromApi() {
+  const values = await getSiteContent(60);
+  return (
+    <Hero
+      eyebrow={values?.heroEyebrow || undefined}
+      headlineLines={splitLines(values?.heroHeadline)}
+      subline={values?.heroSubline || undefined}
+    />
+  );
+}
+
+async function CommitmentFromApi() {
+  const values = await getSiteContent(60);
+  return (
+    <Commitment
+      headlineLines={splitLines(values?.commitmentHeadline)}
+      body={values?.commitmentBody || undefined}
+    />
+  );
+}
+
 async function LaunchesFromApi() {
   const apiProperties = await getFeaturedProperties(6);
   return <Launches properties={toLaunchProperties(apiProperties)} />;
@@ -63,8 +85,12 @@ async function PresenceFromApi() {
 export default function HomePage() {
   return (
     <div id="top">
-      <Hero />
-      <Commitment />
+      <Suspense fallback={<Hero />}>
+        <HeroFromApi />
+      </Suspense>
+      <Suspense fallback={<Commitment />}>
+        <CommitmentFromApi />
+      </Suspense>
       <Suspense fallback={<Launches properties={homeProperties} />}>
         <LaunchesFromApi />
       </Suspense>
