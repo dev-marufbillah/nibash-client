@@ -1,5 +1,6 @@
 "use client";
 
+import { Suspense } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { cn } from "@/lib/utils";
@@ -12,7 +13,7 @@ const LINKS = [
   { href: "/admin/requests", label: "Requests" },
 ] as const;
 
-export function AdminNav() {
+function AdminNavInner() {
   const pathname = usePathname() ?? "/admin";
 
   return (
@@ -39,5 +40,27 @@ export function AdminNav() {
         );
       })}
     </nav>
+  );
+}
+
+export function AdminNav() {
+  return (
+    <Suspense
+      fallback={
+        <nav aria-label="Admin sections" className="flex flex-wrap gap-2">
+          {LINKS.map((link) => (
+            <Link
+              key={link.href}
+              href={link.href}
+              className="border border-ink/25 px-4 py-2 text-[11px] font-semibold tracking-[0.24em] uppercase transition-colors hover:border-bronze hover:text-bronze"
+            >
+              {link.label}
+            </Link>
+          ))}
+        </nav>
+      }
+    >
+      <AdminNavInner />
+    </Suspense>
   );
 }

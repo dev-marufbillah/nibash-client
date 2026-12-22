@@ -1,13 +1,10 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { useParams } from "next/navigation";
 import { PropertyForm, type PropertyFormValues } from "@/components/admin/property-form";
 import { adminFetch } from "@/lib/admin-api";
 
-export function EditPropertyContent() {
-  const params = useParams();
-  const id = typeof params.id === "string" ? params.id : "";
+export function EditPropertyContent({ id }: { id: string }) {
   const [property, setProperty] = useState<PropertyFormValues | null>(null);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState("");
