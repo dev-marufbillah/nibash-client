@@ -5,11 +5,11 @@ import { ArrowLeft, ArrowRight, ArrowUpRight, MapPin } from "lucide-react";
 import Image from "next/image";
 import Link from "next/link";
 import { useCallback, useRef, useState } from "react";
-import { homeProperties } from "@/config/home-content";
+import { homeProperties, type HomeProperty } from "@/config/home-content";
 import { EASE_OUT_EXPO } from "@/lib/motion-presets";
 import { Reveal } from "@/components/motion/reveal";
 
-export function Launches() {
+export function Launches({ properties = homeProperties }: { properties?: HomeProperty[] }) {
   const trackRef = useRef<HTMLDivElement>(null);
   const reduce = useReducedMotion();
   const [progress, setProgress] = useState(0);
@@ -45,7 +45,7 @@ export function Launches() {
         <Reveal delay={0.1}>
           <div className="mt-8 flex items-center justify-between gap-4">
             <p className="text-[11px] font-semibold tracking-[0.3em] text-ink/50 uppercase">
-              {homeProperties.length} featured projects
+              {properties.length} featured projects
             </p>
             <div className="flex items-center gap-3">
               <Link
@@ -83,7 +83,7 @@ export function Launches() {
           tabIndex={0}
           aria-label="Latest project launches, horizontally scrollable"
         >
-          {homeProperties.map((property, index) => (
+          {properties.map((property, index) => (
             <motion.article
               key={property.id}
               initial={reduce ? false : { opacity: 0, y: 32 }}

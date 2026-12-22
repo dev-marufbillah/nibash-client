@@ -1,6 +1,7 @@
 /**
- * Temporary home-page content used until Phase 5 wires the home sections to
- * the database and Admin Site Content. Photography: Unsplash (free license),
+ * Fallback sample content for the home page. Phase 5 wired the home sections
+ * to the property API (the database is the source of truth); these samples
+ * are used only if the API is unreachable. Photography: Unsplash (free license),
  * credited in the client README.
  */
 export interface HomeProperty {

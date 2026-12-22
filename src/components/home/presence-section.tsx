@@ -2,7 +2,7 @@
 
 import dynamic from "next/dynamic";
 import { MapPin } from "lucide-react";
-import { mapPoints } from "@/config/home-content";
+import { mapPoints, type MapPoint } from "@/config/home-content";
 import { Reveal } from "@/components/motion/reveal";
 
 const PresenceMap = dynamic(() => import("./presence-map"), {
@@ -14,7 +14,7 @@ const PresenceMap = dynamic(() => import("./presence-map"), {
   ),
 });
 
-export function PresenceSection() {
+export function PresenceSection({ points = mapPoints }: { points?: MapPoint[] }) {
   return (
     <section className="bg-paper text-ink" aria-labelledby="presence-heading">
       <div className="mx-auto max-w-[1680px] px-5 py-24 sm:px-8 lg:px-12 lg:py-32">
@@ -30,12 +30,12 @@ export function PresenceSection() {
         </Reveal>
         <Reveal delay={0.18} y={36}>
           <div className="relative mt-12 h-[420px] overflow-hidden border border-ink/10 bg-secondary md:h-[540px]">
-            <PresenceMap />
+            <PresenceMap points={points} />
           </div>
         </Reveal>
         <Reveal delay={0.25}>
           <ul className="mt-8 flex flex-wrap gap-x-8 gap-y-3 text-sm text-ink/65">
-            {mapPoints.map((point) => (
+            {points.map((point) => (
               <li key={point.name} className="flex items-center gap-2">
                 <MapPin className="h-3.5 w-3.5 text-bronze" aria-hidden="true" />
                 <span>

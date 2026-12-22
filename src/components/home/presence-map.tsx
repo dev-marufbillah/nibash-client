@@ -3,9 +3,9 @@
 import { useEffect, useRef } from "react";
 import type { Map as LeafletMap } from "leaflet";
 import "leaflet/dist/leaflet.css";
-import { mapPoints } from "@/config/home-content";
+import { mapPoints, type MapPoint } from "@/config/home-content";
 
-export default function PresenceMap() {
+export default function PresenceMap({ points = mapPoints }: { points?: MapPoint[] }) {
   const containerRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
@@ -26,7 +26,7 @@ export default function PresenceMap() {
         maxZoom: 19,
       }).addTo(map);
       const bounds: [number, number][] = [];
-      for (const point of mapPoints) {
+      for (const point of points) {
         const icon = L.divIcon({
           className: "nibash-pin",
           html: `<span><b>${point.name.charAt(0)}</b></span>`,
@@ -61,7 +61,7 @@ export default function PresenceMap() {
       map?.remove();
       if (containerNode) delete containerNode.dataset.initialised;
     };
-  }, []);
+  }, [points]);
 
   return <div ref={containerRef} className="h-full w-full" role="application" aria-label="Map of Nibash Estates project locations" />;
 }
