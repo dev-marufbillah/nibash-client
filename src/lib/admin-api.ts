@@ -79,6 +79,7 @@ export interface MeUser {
 
 export async function fetchMe(): Promise<MeUser | null> {
   const result = await adminFetch<{ user?: MeUser } | MeUser>("/me");
-  if (!result.ok || !result.data) return null;
-  return "user" in result.data ? (result.data.user ?? null) : result.data;
+  if (!result.ok || !result.data || typeof result.data !== "object") return null;
+  if ("user" in result.data) return (result.data as { user?: MeUser }).user ?? null;
+  return result.data as MeUser;
 }
