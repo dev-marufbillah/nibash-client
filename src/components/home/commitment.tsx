@@ -34,7 +34,10 @@ function SketchLines() {
   );
 }
 
-export function Commitment() {
+export function Commitment({
+  headlineLines = commitment.headlineLines,
+  body = commitment.body,
+}: { headlineLines?: string[]; body?: string } = {}) {
   return (
     <section className="bg-paper text-ink" aria-labelledby="commitment-heading">
       <div className="mx-auto grid max-w-[1680px] items-center gap-14 px-5 py-24 sm:px-8 lg:grid-cols-12 lg:px-12 lg:py-36">
@@ -48,7 +51,7 @@ export function Commitment() {
             </p>
           </Reveal>
           <h2 id="commitment-heading" className="mt-6 max-w-3xl font-display text-4xl font-light leading-[1.12] md:text-6xl">
-            {commitment.headlineLines.map((line, index) => (
+            {headlineLines.map((line, index) => (
               <Reveal key={line} delay={0.08 + index * 0.1} className="block">
                 <span>{line}</span>
               </Reveal>
@@ -56,7 +59,7 @@ export function Commitment() {
           </h2>
           <Reveal delay={0.25}>
             <p className="mt-7 max-w-2xl text-base leading-relaxed text-ink/70 md:text-lg">
-              {commitment.body}
+              {body}
             </p>
             <Link
               href={commitment.linkHref}
