@@ -15,6 +15,7 @@ import {
 } from "lucide-react";
 import { brandConfig } from "@/config/brand";
 import { PropertyCard } from "@/components/properties/property-card";
+import { VisitRequestForm } from "@/components/properties/visit-request-form";
 import { getProperties, getProperty, type Property } from "@/lib/properties";
 
 type Params = Promise<{ category: string; id: string }>;
@@ -247,6 +248,8 @@ export default async function PropertyDetailPage({ params }: { params: Params })
             </dl>
           </aside>
         </div>
+
+        <VisitRequestForm propertyId={property.id} propertyName={property.name} />
 
         {related.length > 0 ? (
           <section aria-labelledby="related-heading" className="mt-20">
