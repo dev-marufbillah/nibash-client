@@ -119,7 +119,7 @@ export function Header({ brand = brandConfig }: HeaderProps) {
           <div className="ml-auto flex items-center gap-2 sm:gap-4">
             <a
               href={brand.phoneHref}
-              className="hidden items-center gap-2 text-xs font-semibold tracking-wide transition-colors hover:text-bronze xl:inline-flex"
+              className="hidden items-center gap-2 text-xs font-semibold tracking-wide transition-colors hover:text-bronze 2xl:inline-flex"
             >
               <Phone className="h-4 w-4 text-bronze" aria-hidden />
               {brand.phoneDisplay}
@@ -315,7 +315,7 @@ export function Header({ brand = brandConfig }: HeaderProps) {
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
             transition={{ duration: 0.35 }}
-            className="fixed inset-0 z-[90] overflow-y-auto bg-ink/95 text-paper backdrop-blur-md"
+            className="fixed inset-0 z-[90] overflow-y-auto bg-ink text-paper"
             role="dialog"
             aria-modal="true"
             aria-label="Search properties"

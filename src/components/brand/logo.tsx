@@ -54,7 +54,7 @@ export function Wordmark({
   className?: string;
 }) {
   return (
-    <span className={cn("inline-flex flex-col leading-none", toneClass[tone], className)}>
+    <span className={cn("flex-col leading-none", stacked ? "inline-flex" : "hidden sm:inline-flex", toneClass[tone], className)}>
       <span className="font-display text-[15px] font-medium tracking-[0.32em] uppercase sm:text-base">
         {brand.name}
       </span>
