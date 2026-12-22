@@ -9,7 +9,11 @@ import { heroLines, heroPoster, heroVideoUrl } from "@/config/home-content";
  * Full-screen hero. Uses the Site Content video when one is uploaded
  * (Phase 5); until then a poster photo with a slow cinematic zoom.
  */
-export function Hero() {
+export function Hero({
+  eyebrow = brandConfig.hero.eyebrow,
+  headlineLines = heroLines,
+  subline = brandConfig.hero.subline,
+}: { eyebrow?: string; headlineLines?: string[]; subline?: string } = {}) {
   const brand = brandConfig;
   return (
     <section className="relative flex min-h-svh flex-col justify-end overflow-hidden bg-ink text-paper" aria-label={`${brand.name} introduction`}>
@@ -43,11 +47,11 @@ export function Hero() {
         <Reveal>
           <p className="flex items-center gap-4 text-[11px] font-semibold tracking-[0.34em] text-bronze uppercase">
             <span className="h-px w-12 bg-bronze" aria-hidden="true" />
-            {brand.hero.eyebrow}
+            {eyebrow}
           </p>
         </Reveal>
         <h1 className="mt-7 max-w-4xl font-display text-[44px] font-light leading-[1.05] sm:text-6xl lg:text-8xl">
-          {heroLines.map((line, index) => (
+          {headlineLines.map((line, index) => (
             <Reveal key={line} delay={0.08 + index * 0.1} className="block">
               <span>{line}</span>
             </Reveal>
@@ -55,7 +59,7 @@ export function Hero() {
         </h1>
         <Reveal delay={0.35}>
           <p className="mt-7 max-w-xl text-base leading-relaxed text-paper/75 md:text-lg">
-            {brand.hero.subline}
+            {subline}
           </p>
         </Reveal>
         <Reveal delay={0.45}>
