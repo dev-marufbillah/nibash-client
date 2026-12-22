@@ -1,0 +1,116 @@
+@import "tailwindcss";
+
+@custom-variant dark (&:is(.dark *));
+
+:root {
+  --background: #f6f1e8;
+  --foreground: #101613;
+  --card: #fffdf8;
+  --card-foreground: #101613;
+  --primary: #15352b;
+  --primary-foreground: #f6f1e8;
+  --secondary: #ece4d4;
+  --secondary-foreground: #26302a;
+  --muted: #ece4d4;
+  --muted-foreground: #6b6a60;
+  --accent: #b08d57;
+  --accent-foreground: #101613;
+  --border: #ddd2bd;
+  --input: #ddd2bd;
+  --ring: #b08d57;
+  --bronze: #b08d57;
+  --ink: #101613;
+  --paper: #f6f1e8;
+  --pine: #15352b;
+}
+
+.dark {
+  --background: #0c100e;
+  --foreground: #f6f1e8;
+  --card: #131916;
+  --card-foreground: #f6f1e8;
+  --primary: #f6f1e8;
+  --primary-foreground: #101613;
+  --secondary: #1b2420;
+  --secondary-foreground: #f6f1e8;
+  --muted: #1b2420;
+  --muted-foreground: #a8a294;
+  --accent: #c9a468;
+  --accent-foreground: #101613;
+  --border: #2a332e;
+  --input: #2a332e;
+  --ring: #c9a468;
+  --bronze: #c9a468;
+  --ink: #f6f1e8;
+  --paper: #0c100e;
+  --pine: #d9e6dd;
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-bronze: var(--bronze);
+  --color-ink: var(--ink);
+  --color-paper: var(--paper);
+  --color-pine: var(--pine);
+  --font-display: var(--font-fraunces);
+  --font-sans: var(--font-manrope);
+}
+
+@layer base {
+  * {
+    border-color: var(--border);
+  }
+  html {
+    scroll-behavior: auto;
+  }
+  body {
+    background: var(--background);
+    color: var(--foreground);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+  }
+  ::selection {
+    background: var(--bronze);
+    color: #101613;
+  }
+  :focus-visible {
+    outline: 2px solid var(--ring);
+    outline-offset: 3px;
+  }
+}
+
+@layer utilities {
+  .no-scrollbar::-webkit-scrollbar {
+    display: none;
+  }
+  .no-scrollbar {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
