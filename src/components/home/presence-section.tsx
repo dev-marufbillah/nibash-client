@@ -35,6 +35,9 @@ export function PresenceSection({ points = mapPoints }: { points?: MapPoint[] })
         </Reveal>
         <Reveal delay={0.25}>
           <ul className="mt-8 flex flex-wrap gap-x-8 gap-y-3 text-sm text-ink/65">
+            {points.length === 0 ? (
+              <li className="text-sm text-ink/55">No published project locations yet.</li>
+            ) : null}
             {points.map((point) => (
               <li key={point.name} className="flex items-center gap-2">
                 <MapPin className="h-3.5 w-3.5 text-bronze" aria-hidden="true" />

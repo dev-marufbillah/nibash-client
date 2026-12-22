@@ -14,6 +14,8 @@ import {
 import { getFeaturedProperties, type Property } from "@/lib/properties";
 import { getSiteContent, splitLines } from "@/lib/site-content";
 
+const isProduction = process.env.NODE_ENV === "production";
+
 /**
  * Phase 5: the database (via the property API) is the source of truth.
  * These async sections sit behind Suspense boundaries; the Phase 4
@@ -48,7 +50,7 @@ function toMapPoints(apiProperties: Property[]): MapPoint[] {
       },
     ];
   });
-  return points.length > 0 ? points : mapPoints;
+  return points.length > 0 ? points : isProduction ? [] : mapPoints;
 }
 
 async function HeroFromApi() {
@@ -72,8 +74,30 @@ async function CommitmentFromApi() {
   );
 }
 
+function LaunchesUnavailable() {
+  return (
+    <section className="bg-paper text-ink" aria-labelledby="launches-heading">
+      <div className="mx-auto max-w-[1680px] px-5 py-24 text-center sm:px-8 lg:px-12 lg:py-32">
+        <h2
+          id="launches-heading"
+          className="font-display text-4xl font-light tracking-[0.08em] uppercase md:text-6xl"
+        >
+          Latest Launches
+        </h2>
+        <p className="mt-5 text-sm text-ink/60" role="status">
+          Project listings are temporarily unavailable. Please try again shortly.
+        </p>
+      </div>
+    </section>
+  );
+}
+
 async function LaunchesFromApi() {
   const apiProperties = await getFeaturedProperties(6);
+  if (apiProperties.length === 0) {
+    // Live site: never substitute sample projects for real API data.
+    return isProduction ? <LaunchesUnavailable /> : <Launches properties={homeProperties} />;
+  }
   return <Launches properties={toLaunchProperties(apiProperties)} />;
 }
 
@@ -91,11 +115,11 @@ export default function HomePage() {
       <Suspense fallback={<Commitment />}>
         <CommitmentFromApi />
       </Suspense>
-      <Suspense fallback={<Launches properties={homeProperties} />}>
+      <Suspense fallback={isProduction ? <LaunchesUnavailable /> : <Launches properties={homeProperties} />}>
         <LaunchesFromApi />
       </Suspense>
       <DesignShowcase />
-      <Suspense fallback={<PresenceSection points={mapPoints} />}>
+      <Suspense fallback={<PresenceSection points={isProduction ? [] : mapPoints} />}>
         <PresenceFromApi />
       </Suspense>
       <ServicesPartners />
