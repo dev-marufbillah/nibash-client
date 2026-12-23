@@ -1,7 +1,7 @@
 "use client";
 
 import { AnimatePresence, motion } from "motion/react";
-import { ArrowRight, ChevronDown, LayoutDashboard, LogOut, Menu, MessageCircle, Phone, Search, UserRound, X } from "lucide-react";
+import { ArrowRight, ChevronDown, LayoutDashboard, LogOut, Menu, Search, UserRound, X } from "lucide-react";
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
 import { useCallback, useEffect, useState, type FormEvent } from "react";
@@ -161,27 +161,7 @@ export function Header({ brand = brandConfig, pathname = "/" }: HeaderProps) {
             <Logo tone={logoTone} brand={brand} markClassName="h-8 w-8 md:h-9 md:w-9" />
           </Link>
 
-          <div className="flex items-center justify-self-end gap-2 sm:gap-4">
-            <a
-              href={brand.phoneHref}
-              className="hidden items-center gap-2 text-xs font-semibold tracking-wide transition-colors hover:text-bronze 2xl:inline-flex"
-            >
-              <Phone className="h-4 w-4 text-bronze" aria-hidden />
-              {brand.phoneDisplay}
-            </a>
-            <a
-              href={brand.whatsappHref}
-              target="_blank"
-              rel="noreferrer"
-              aria-label="Chat on WhatsApp"
-              className={cn(
-                "inline-flex h-10 w-10 items-center justify-center rounded-full border transition-colors hover:border-bronze hover:text-bronze",
-                "border-paper/30",
-              )}
-            >
-              <MessageCircle className="h-[18px] w-[18px]" aria-hidden />
-            </a>
-            <ThemeToggle />
+          <div className="flex items-center justify-self-end gap-2 sm:gap-5">
             <button
               type="button"
               onClick={() => { setHidden(false); setSearchOpen(true); }}
@@ -266,24 +246,12 @@ export function Header({ brand = brandConfig, pathname = "/" }: HeaderProps) {
               <>
                 <Link
                   href="/login"
-                  className="hidden text-[11px] font-semibold tracking-[0.3em] uppercase underline-offset-4 transition-colors hover:text-bronze hover:underline xl:inline"
+                  className="hidden text-[11px] font-semibold tracking-[0.3em] uppercase underline-offset-4 transition-colors hover:text-bronze hover:underline lg:inline"
                 >
                   Login
                 </Link>
-                <Link
-                  href="/register"
-                  className="hidden items-center border border-paper/35 px-4 py-2 text-[11px] font-semibold tracking-[0.28em] uppercase transition-colors hover:border-bronze hover:text-bronze xl:inline-flex"
-                >
-                  Register
-                </Link>
               </>
             )}
-            <a
-              href="#newsletter"
-              className="hidden text-[11px] font-semibold tracking-[0.3em] uppercase underline-offset-4 transition-colors hover:text-bronze hover:underline xl:inline"
-            >
-              Subscribe
-            </a>
             <Link
               href="/contact"
               className={cn(
@@ -371,6 +339,48 @@ export function Header({ brand = brandConfig, pathname = "/" }: HeaderProps) {
                       </nav>
                     ))}
                   </motion.div>
+                  <motion.div variants={fadeUp} className="mt-10 border-t border-paper/15 pt-8">
+                    <p className="mb-4 text-[11px] font-semibold tracking-[0.34em] text-bronze uppercase">
+                      Your account
+                    </p>
+                    <div className="flex flex-wrap gap-3">
+                      {session?.user ? (
+                        <>
+                          <Link
+                            href={dashboardHref}
+                            onClick={() => setMenuOpen(false)}
+                            className="inline-flex items-center bg-paper px-6 py-3 text-[11px] font-semibold tracking-[0.28em] text-ink uppercase transition-colors hover:bg-bronze"
+                          >
+                            My Dashboard
+                          </Link>
+                          <Link
+                            href="/profile"
+                            onClick={() => setMenuOpen(false)}
+                            className="inline-flex items-center border border-paper/40 px-6 py-3 text-[11px] font-semibold tracking-[0.28em] uppercase transition-colors hover:border-bronze hover:text-bronze"
+                          >
+                            My Profile
+                          </Link>
+                        </>
+                      ) : (
+                        <>
+                          <Link
+                            href="/login"
+                            onClick={() => setMenuOpen(false)}
+                            className="inline-flex items-center border border-paper/40 px-6 py-3 text-[11px] font-semibold tracking-[0.28em] uppercase transition-colors hover:border-bronze hover:text-bronze"
+                          >
+                            Login
+                          </Link>
+                          <Link
+                            href="/register"
+                            onClick={() => setMenuOpen(false)}
+                            className="inline-flex items-center bg-paper px-6 py-3 text-[11px] font-semibold tracking-[0.28em] text-ink uppercase transition-colors hover:bg-bronze"
+                          >
+                            Register
+                          </Link>
+                        </>
+                      )}
+                    </div>
+                  </motion.div>
                 </div>
 
                 <motion.aside variants={fadeUp} className="lg:col-span-5">
@@ -422,6 +432,7 @@ export function Header({ brand = brandConfig, pathname = "/" }: HeaderProps) {
                   </p>
                 </div>
                 <div className="flex items-center gap-3">
+                  <ThemeToggle />
                   {socials.map(({ key, label, href, Icon }) => (
                     <a
                       key={key}
