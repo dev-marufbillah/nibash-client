@@ -2,7 +2,7 @@
 
 import Image from "next/image";
 import Link from "next/link";
-import { ArrowRight, Mail, MapPin, Phone } from "lucide-react";
+import { ArrowRight } from "lucide-react";
 import {
   motion,
   useMotionValueEvent,
@@ -38,7 +38,7 @@ export function Hero({
   });
   const mediaScale = useTransform(scrollYProgress, [0, 1], [1.06, 1.22]);
   const mediaY = useTransform(scrollYProgress, [0, 1], ["0%", "8%"]);
-  const stripOpacity = useTransform(scrollYProgress, [0, 0.16, 0.28], [1, 1, 0]);
+  const shadeOpacity = useTransform(scrollYProgress, [0, 1], [0.5, 0.08]);
 
   useMotionValueEvent(scrollYProgress, "change", (value) => {
     const video = videoRef.current;
@@ -67,7 +67,7 @@ export function Hero({
         }
       >
         <motion.div
-          className="absolute inset-0 will-change-transform"
+          className="absolute inset-0 brightness-[0.82] will-change-transform"
           style={scrub ? { scale: mediaScale, y: mediaY } : undefined}
         >
           {heroVideoUrl ? (
@@ -92,6 +92,7 @@ export function Hero({
             />
           )}
         </motion.div>
+        <motion.div className="absolute inset-0 bg-ink" style={scrub ? { opacity: shadeOpacity } : { opacity: 0.15 }} aria-hidden="true" />
         <div className="absolute inset-0 bg-gradient-to-t from-ink via-ink/55 to-ink/45" aria-hidden="true" />
         <div className="absolute inset-0 bg-gradient-to-r from-ink/70 via-transparent to-transparent" aria-hidden="true" />
 
@@ -102,7 +103,7 @@ export function Hero({
               {eyebrow}
             </p>
           </Reveal>
-          <h1 className="mt-7 max-w-5xl font-display text-hero font-light uppercase leading-[1.04] tracking-[0.02em]">
+          <h1 className="mt-7 max-w-5xl text-paper/90 font-display text-hero font-light uppercase leading-[1.04] tracking-[0.02em]">
             {headlineLines.map((line, index) => (
               <Reveal key={line} delay={0.08 + index * 0.1} className="block">
                 <span>{line}</span>
@@ -131,21 +132,7 @@ export function Hero({
               </Link>
             </div>
           </Reveal>
-          <motion.div style={scrub ? { opacity: stripOpacity } : undefined}>
-            <Reveal delay={0.55}>
-              <div className="mt-14 grid gap-4 border-t border-paper/20 pt-6 text-sm text-paper/70 sm:grid-cols-3">
-                <a href={brand.phoneHref} className="flex items-center gap-3 transition-colors hover:text-bronze">
-                  <Phone className="h-4 w-4 shrink-0 text-bronze" aria-hidden="true" /> {brand.phoneDisplay}
-                </a>
-                <a href={`mailto:${brand.email}`} className="flex items-center gap-3 transition-colors hover:text-bronze">
-                  <Mail className="h-4 w-4 shrink-0 text-bronze" aria-hidden="true" /> {brand.email}
-                </a>
-                <p className="flex items-center gap-3">
-                  <MapPin className="h-4 w-4 shrink-0 text-bronze" aria-hidden="true" /> {brand.address}
-                </p>
-              </div>
-            </Reveal>
-          </motion.div>
+
         </div>
       </div>
     </section>

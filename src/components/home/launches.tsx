@@ -1,7 +1,7 @@
 "use client";
 
 import { motion, useReducedMotion } from "motion/react";
-import { ArrowLeft, ArrowRight, ArrowUpRight } from "lucide-react";
+import { ArrowLeft, ArrowRight } from "lucide-react";
 import Image from "next/image";
 import Link from "next/link";
 import { useCallback, useRef, useState } from "react";
@@ -54,32 +54,33 @@ export function Launches({ properties = homeProperties }: { properties?: HomePro
               >
                 View all properties
               </Link>
-              <button
-                type="button"
-                onClick={() => scrollBy(-1)}
-                aria-label="Show previous projects"
-                className="inline-flex h-11 w-11 items-center justify-center border border-ink/20 transition-colors hover:border-bronze hover:text-bronze"
-              >
-                <ArrowLeft className="h-4 w-4" aria-hidden="true" />
-              </button>
-              <button
-                type="button"
-                onClick={() => scrollBy(1)}
-                aria-label="Show next projects"
-                className="inline-flex h-11 w-11 items-center justify-center border border-ink/20 transition-colors hover:border-bronze hover:text-bronze"
-              >
-                <ArrowRight className="h-4 w-4" aria-hidden="true" />
-              </button>
             </div>
           </div>
         </Reveal>
       </div>
 
       <Reveal delay={0.15} y={36}>
-        <div
+        <div className="relative mt-10">
+          <button
+            type="button"
+            onClick={() => scrollBy(-1)}
+            aria-label="Show previous projects"
+            className="absolute left-3 top-1/3 z-10 hidden h-11 w-11 items-center justify-center rounded-full bg-ink/35 text-paper backdrop-blur transition-colors hover:bg-ink/65 sm:inline-flex lg:left-6"
+          >
+            <ArrowLeft className="h-4 w-4" aria-hidden="true" />
+          </button>
+          <button
+            type="button"
+            onClick={() => scrollBy(1)}
+            aria-label="Show next projects"
+            className="absolute right-3 top-1/3 z-10 hidden h-11 w-11 items-center justify-center rounded-full bg-ink/35 text-paper backdrop-blur transition-colors hover:bg-ink/65 sm:inline-flex lg:right-6"
+          >
+            <ArrowRight className="h-4 w-4" aria-hidden="true" />
+          </button>
+          <div
           ref={trackRef}
           onScroll={updateProgress}
-          className="no-scrollbar mt-10 flex snap-x snap-mandatory gap-5 overflow-x-auto px-5 pb-4 sm:px-8 lg:px-12"
+          className="no-scrollbar flex snap-x snap-mandatory gap-5 overflow-x-auto px-5 pb-4 sm:px-8 lg:px-12"
           tabIndex={0}
           aria-label="Latest project launches, horizontally scrollable"
         >
@@ -106,14 +107,8 @@ export function Launches({ properties = homeProperties }: { properties?: HomePro
                     sizes="(max-width: 640px) 80vw, 440px"
                     className="object-cover transition-transform duration-500 ease-out group-hover:scale-[1.06]"
                   />
-                  <span className="absolute bottom-4 left-4 text-[11px] font-semibold tracking-[0.3em] text-paper uppercase [text-shadow:0_1px_12px_rgba(0,0,0,0.65)]">
+                  <span className="absolute right-4 top-1/2 -translate-y-1/2 text-[11px] font-semibold tracking-[0.42em] text-paper uppercase [text-shadow:0_1px_12px_rgba(0,0,0,0.65)] [writing-mode:vertical-rl]">
                     {property.categoryLabel}
-                  </span>
-                  <span className="absolute left-4 top-4 bg-ink/70 px-3 py-1.5 text-[10px] font-semibold tracking-[0.24em] text-paper uppercase backdrop-blur">
-                    {property.status}
-                  </span>
-                  <span className="absolute bottom-4 right-4 inline-flex h-10 w-10 items-center justify-center rounded-full bg-paper text-ink opacity-0 transition-all duration-300 group-hover:opacity-100">
-                    <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
                   </span>
                 </div>
                 <div className="pt-5">
@@ -127,6 +122,7 @@ export function Launches({ properties = homeProperties }: { properties?: HomePro
               </Link>
             </motion.article>
           ))}
+          </div>
         </div>
       </Reveal>
 

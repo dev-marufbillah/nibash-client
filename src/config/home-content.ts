@@ -36,7 +36,7 @@ export const commitment = {
   headlineLines: ["Well-considered homes,", "built to be lived in for decades."],
   body: "Every Nibash Estates address begins with daylight, honest materials and rooms that work hard for the people inside them. This is sample copy — it can be rewritten anytime from Admin Site Content.",
   linkLabel: "Learn More",
-  linkHref: "/the-brand",
+  linkHref: "/about",
 };
 
 export const homeProperties: HomeProperty[] = [

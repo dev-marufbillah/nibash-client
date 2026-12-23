@@ -122,7 +122,7 @@ export function HowItWorks() {
               </div>
             ))}
 
-            <p className="absolute bottom-10 left-5 font-display text-[clamp(3rem,6vw,5.5rem)] font-light uppercase leading-[0.98] text-white [text-shadow:0_2px_30px_rgba(0,0,0,0.45)] sm:left-8 lg:left-12">
+            <p className="absolute bottom-5 left-5 font-display text-[clamp(3.4rem,7vw,6.5rem)] font-light uppercase leading-[0.98] text-white [text-shadow:0_2px_30px_rgba(0,0,0,0.45)] sm:left-8 lg:left-12">
               How it
               <br />
               works

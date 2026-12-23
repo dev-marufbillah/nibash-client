@@ -10,25 +10,30 @@ import { commitment } from "@/config/home-content";
 function SketchLines() {
   const reduce = useReducedMotion();
   const lines = [
-    "M10 150 H190",
-    "M30 150 V70 L100 30 L170 70 V150",
-    "M55 150 V95 H145 V150",
-    "M70 120 H90 M110 120 H130 M70 100 H90 M110 100 H130",
-    "M30 150 L55 110",
+    "M100 14 L170 74 V302",
+    "M100 14 L30 74 V302",
+    "M30 128 H170",
+    "M30 168 H170",
+    "M30 208 H170",
+    "M30 248 H170",
+    "M62 128 V168 M138 128 V168 M62 208 V248 M138 208 V248",
+    "M16 302 H184",
+    "M44 302 V272 H156 V302",
+    "M52 148 h16 M96 148 h16 M132 148 h16 M52 228 h16 M96 228 h16 M132 228 h16",
   ];
   return (
-    <svg viewBox="0 0 200 165" className="h-auto w-full max-w-md text-ink/50" fill="none" aria-hidden="true">
+    <svg viewBox="0 0 200 320" className="h-auto w-full max-w-[300px] text-ink/50" fill="none" aria-hidden="true">
       {lines.map((d, index) => (
         <motion.path
           key={d}
           d={d}
           stroke="currentColor"
-          strokeWidth="1.4"
+          strokeWidth="1.3"
           strokeLinecap="round"
           initial={reduce ? false : { pathLength: 0 }}
           whileInView={{ pathLength: 1 }}
           viewport={{ once: true, amount: 0.4 }}
-          transition={{ duration: 1.1, delay: index * 0.18, ease: "easeOut" }}
+          transition={{ duration: 1.2, delay: index * 0.14, ease: "easeOut" }}
         />
       ))}
     </svg>
@@ -51,7 +56,7 @@ export function Commitment({
               {commitment.label}
             </p>
           </Reveal>
-          <h2 id="commitment-heading" className="mt-6 max-w-3xl font-display text-4xl font-light leading-[1.12] md:text-6xl">
+          <h2 id="commitment-heading" className="mt-6 max-w-3xl font-display text-4xl font-light leading-[1.12] md:text-6xl lg:ml-auto lg:text-right">
             {headlineLines.map((line, index) => (
               <Reveal key={line} delay={0.08 + index * 0.1} className="block">
                 <span>{line}</span>
