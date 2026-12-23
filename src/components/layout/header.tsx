@@ -70,7 +70,7 @@ export function Header({ brand = brandConfig, pathname = "/" }: HeaderProps) {
   const socials = getSocialLinks(brand);
 
   const lightTop = pathname === "/" && !scrolled;
-  const logoTone = lightTop ? "light" : "dark";
+  const logoTone = "light";
 
   useEffect(() => {
     let lastY = window.scrollY;
@@ -135,9 +135,9 @@ export function Header({ brand = brandConfig, pathname = "/" }: HeaderProps) {
         className={cn(
           "fixed inset-x-0 top-0 z-50 transition-[transform,background-color,border-color,box-shadow] duration-200 ease-[cubic-bezier(0.2,0.9,0.2,1)] will-change-transform",
           hidden && !menuOpen && !searchOpen && "-translate-y-full",
-          lightTop ? "text-paper" : "text-ink",
-          scrolled &&
-            "border-b border-ink/10 bg-paper/90 text-ink shadow-[0_12px_40px_rgba(16,22,19,0.08)] backdrop-blur-xl dark:border-paper/10 dark:bg-background/90",
+          lightTop
+            ? "text-paper"
+            : "border-b border-paper/10 bg-ink/90 text-paper backdrop-blur-xl",
         )}
       >
         <div className="mx-auto grid h-16 max-w-[1680px] grid-cols-[1fr_auto_1fr] items-center px-5 sm:px-8 md:h-20 lg:px-12">
@@ -176,7 +176,7 @@ export function Header({ brand = brandConfig, pathname = "/" }: HeaderProps) {
               aria-label="Chat on WhatsApp"
               className={cn(
                 "inline-flex h-10 w-10 items-center justify-center rounded-full border transition-colors hover:border-bronze hover:text-bronze",
-                lightTop ? "border-paper/35" : "border-ink/20 dark:border-paper/25",
+                "border-paper/30",
               )}
             >
               <MessageCircle className="h-[18px] w-[18px]" aria-hidden />
@@ -206,7 +206,7 @@ export function Header({ brand = brandConfig, pathname = "/" }: HeaderProps) {
                     <img
                       src={session.user.image}
                       alt=""
-                      className="h-9 w-9 rounded-full border border-ink/20 object-cover"
+                      className="h-9 w-9 rounded-full border border-paper/30 object-cover"
                     />
                   ) : (
                     <span className="inline-flex h-9 w-9 items-center justify-center rounded-full bg-ink text-xs font-semibold text-paper">
@@ -272,7 +272,7 @@ export function Header({ brand = brandConfig, pathname = "/" }: HeaderProps) {
                 </Link>
                 <Link
                   href="/register"
-                  className="hidden items-center border border-ink/30 px-4 py-2 text-[11px] font-semibold tracking-[0.28em] uppercase transition-colors hover:border-bronze hover:text-bronze xl:inline-flex"
+                  className="hidden items-center border border-paper/35 px-4 py-2 text-[11px] font-semibold tracking-[0.28em] uppercase transition-colors hover:border-bronze hover:text-bronze xl:inline-flex"
                 >
                   Register
                 </Link>
@@ -288,9 +288,7 @@ export function Header({ brand = brandConfig, pathname = "/" }: HeaderProps) {
               href="/contact"
               className={cn(
                 "hidden items-center border px-5 py-2.5 text-[11px] font-semibold tracking-[0.28em] uppercase transition-colors md:inline-flex",
-                lightTop
-                  ? "border-paper/45 hover:bg-paper hover:text-ink"
-                  : "border-ink/30 hover:bg-ink hover:text-paper dark:border-paper/30",
+                "border-paper/45 hover:bg-paper hover:text-ink",
               )}
             >
               Contact Us
