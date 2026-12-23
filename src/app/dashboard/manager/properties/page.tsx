@@ -1,5 +1,7 @@
 "use client";
 
+import { useConfirm } from "@/components/dashboard/confirm-dialog";
+
 import Link from "next/link";
 import { useEffect, useState } from "react";
 import { toast } from "sonner";
@@ -12,6 +14,7 @@ import {
 import type { Property } from "@/lib/properties";
 
 export default function ManagerPropertiesPage() {
+  const confirmDialog = useConfirm();
   const [properties, setProperties] = useState<Property[] | null>(null);
   const [error, setError] = useState(false);
   const [search, setSearch] = useState("");
@@ -40,7 +43,7 @@ export default function ManagerPropertiesPage() {
   }, [appliedSearch]);
 
   async function handleDelete(property: Property) {
-    if (!window.confirm(`Delete "${property.name}"? This cannot be undone.`)) return;
+    if (!(await confirmDialog(`Delete "${property.name}"? Properties with bookings will be archived instead of deleted, so booking history stays intact.`, { confirmLabel: "Delete / archive", danger: true }))) return;
     setBusySlug(property.slug);
     const ok = await deleteManagerProperty(property.slug);
     setBusySlug(null);

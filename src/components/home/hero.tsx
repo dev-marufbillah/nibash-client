@@ -65,17 +65,17 @@ export function Hero({
         <Reveal delay={0.45}>
           <div className="mt-10 flex flex-wrap items-center gap-4">
             <Link
-              href={brand.hero.featuredHref}
+              href="/properties"
               className="group inline-flex items-center gap-3 bg-paper px-7 py-3.5 text-[11px] font-semibold tracking-[0.28em] text-ink uppercase transition-colors hover:bg-bronze"
             >
-              {brand.hero.featuredLabel}
+              Explore Properties
               <ArrowRight className="h-4 w-4 transition-transform duration-300 group-hover:translate-x-1" aria-hidden="true" />
             </Link>
             <Link
               href="/contact"
               className="inline-flex items-center gap-3 border border-paper/50 px-7 py-3.5 text-[11px] font-semibold tracking-[0.28em] uppercase transition-colors hover:border-bronze hover:text-bronze"
             >
-              Plan your visit
+              Become a Property Partner
             </Link>
           </div>
         </Reveal>

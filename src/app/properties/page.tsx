@@ -35,9 +35,22 @@ async function PropertiesContent({ searchParams }: { searchParams: SearchParams 
   const category = firstParam(params, "category");
   const city = firstParam(params, "city");
   const status = firstParam(params, "status");
+  const sort = firstParam(params, "sort") ?? "";
+  const minAmount = firstParam(params, "minAmount") ?? "";
+  const maxAmount = firstParam(params, "maxAmount") ?? "";
   const page = Math.max(1, Number.parseInt(firstParam(params, "page") ?? "1", 10) || 1);
 
-  const result = await getProperties({ search, category, city, status, page, limit: 12 });
+  const result = await getProperties({
+    search,
+    category,
+    city,
+    status,
+    page,
+    limit: 12,
+    sort: sort || undefined,
+    minAmount: minAmount || undefined,
+    maxAmount: maxAmount || undefined,
+  });
   const { properties, total, pages } = result;
   const mapPoints: ListingMapPoint[] = properties
     .filter((property) => property.lat !== null && property.lng !== null)
@@ -57,6 +70,9 @@ async function PropertiesContent({ searchParams }: { searchParams: SearchParams 
     if (category) query.set("category", category);
     if (city) query.set("city", city);
     if (status) query.set("status", status);
+    if (sort) query.set("sort", sort);
+    if (minAmount) query.set("minAmount", minAmount);
+    if (maxAmount) query.set("maxAmount", maxAmount);
     if (target > 1) query.set("page", String(target));
     const suffix = query.toString();
     return suffix ? `/properties?${suffix}` : "/properties";
@@ -148,6 +164,50 @@ async function PropertiesContent({ searchParams }: { searchParams: SearchParams 
             >
               Reset
             </Link>
+          </div>
+          <div className="mt-4 grid gap-4 sm:grid-cols-3 lg:col-span-5">
+            <div>
+              <label htmlFor="filter-sort" className={labelClass}>
+                Sort by
+              </label>
+              <select id="filter-sort" name="sort" defaultValue={sort} className={selectClass}>
+                <option value="">Featured</option>
+                <option value="price-asc">Reservation amount: low to high</option>
+                <option value="price-desc">Reservation amount: high to low</option>
+                <option value="newest">Newest first</option>
+                <option value="name">Name A–Z</option>
+              </select>
+            </div>
+            <div>
+              <label htmlFor="filter-min" className={labelClass}>
+                Min reservation (BDT)
+              </label>
+              <input
+                id="filter-min"
+                name="minAmount"
+                type="number"
+                min={0}
+                inputMode="numeric"
+                defaultValue={minAmount}
+                placeholder="e.g. 50000"
+                className={selectClass}
+              />
+            </div>
+            <div>
+              <label htmlFor="filter-max" className={labelClass}>
+                Max reservation (BDT)
+              </label>
+              <input
+                id="filter-max"
+                name="maxAmount"
+                type="number"
+                min={0}
+                inputMode="numeric"
+                defaultValue={maxAmount}
+                placeholder="e.g. 200000"
+                className={selectClass}
+              />
+            </div>
           </div>
         </form>
 

@@ -7,6 +7,13 @@
  * unreachable, instead of breaking the build or the page.
  */
 
+export interface PropertyFeature {
+  name: string;
+  description: string;
+  category: string;
+  image: string;
+}
+
 export interface Property {
   id: string;
   slug: string;
@@ -30,9 +37,29 @@ export interface Property {
   featured: boolean;
   reservationAmountBDT: number;
   managerId: string;
+  features: PropertyFeature[];
+  managerName: string;
   published: boolean;
   createdAt: string | null;
   updatedAt: string | null;
+}
+
+function asFeatures(value: unknown): PropertyFeature[] {
+  if (!Array.isArray(value)) return [];
+  const out: PropertyFeature[] = [];
+  for (const item of value) {
+    if (!item || typeof item !== "object") continue;
+    const record = item as Record<string, unknown>;
+    const name = typeof record.name === "string" ? record.name.trim() : "";
+    if (!name) continue;
+    out.push({
+      name: name.slice(0, 80),
+      description: typeof record.description === "string" ? record.description.slice(0, 300) : "",
+      category: typeof record.category === "string" ? record.category.slice(0, 60) : "",
+      image: typeof record.image === "string" ? record.image.slice(0, 2000) : "",
+    });
+  }
+  return out.slice(0, 20);
 }
 
 export interface PropertyListResult {
@@ -111,6 +138,8 @@ function normalizeProperty(raw: unknown): Property | null {
     featured: record.featured === true,
     reservationAmountBDT: asNumberOrNull(record.reservationAmountBDT) ?? 0,
     managerId: asString(record.managerId),
+    features: asFeatures(record.features),
+    managerName: asString(record.managerName),
     published: record.published !== false,
     createdAt: asIsoDate(record.createdAt),
     updatedAt: asIsoDate(record.updatedAt),

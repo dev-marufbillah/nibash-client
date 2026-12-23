@@ -34,6 +34,12 @@ export default function CustomerOverviewPage() {
       upcoming: list.filter((b) =>
         ["confirmed", "preparation", "in_progress"].includes(b.status),
       ).length,
+      pending: list.filter((b) => b.status === "pending").length,
+      confirmed: list.filter((b) => b.status === "confirmed").length,
+      completed: list.filter((b) => b.status === "completed").length,
+      paidTotalBDT: list
+        .filter((b) => b.paymentStatus === "paid")
+        .reduce((sum, b) => sum + b.reservationAmountBDT, 0),
       awaiting: list.filter(isAwaitingPayment).length,
       paid: list.filter((b) => b.paymentStatus === "paid").length,
     };
@@ -63,12 +69,14 @@ export default function CustomerOverviewPage() {
         </div>
       ) : (
         <>
-          <div className="mt-10 grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
+          <div className="mt-10 grid gap-4 sm:grid-cols-2 xl:grid-cols-3">
             {[
               { label: "Total bookings", value: String(stats.total), hint: "All visits requested" },
-              { label: "Upcoming visits", value: String(stats.upcoming), hint: "Confirmed or in progress" },
+              { label: "Pending requests", value: String(stats.pending), hint: "Waiting for the manager" },
+              { label: "Confirmed bookings", value: String(stats.confirmed), hint: "Visits confirmed" },
+              { label: "Completed visits", value: String(stats.completed), hint: "Finished visits" },
+              { label: "Total amount paid", value: formatBDT(stats.paidTotalBDT), hint: "Reservation amounts paid" },
               { label: "Awaiting payment", value: String(stats.awaiting), hint: "Completed visits to pay for" },
-              { label: "Paid bookings", value: String(stats.paid), hint: "Reservations completed" },
             ].map((card) => (
               <div key={card.label} className="rounded-3xl border border-ink/10 bg-white/70 p-5">
                 <p className="text-[11px] font-semibold tracking-[0.22em] text-ink/50 uppercase">

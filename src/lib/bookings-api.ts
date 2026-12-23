@@ -114,6 +114,8 @@ export interface Analytics {
     transactions: number;
     paidTransactions: number;
     revenueBDT: number;
+    managers: number;
+    completedBookings: number;
   };
   recentTransactions: Transaction[];
 }
@@ -157,6 +159,9 @@ export async function listBookings(params: {
   paymentStatus?: string;
   propertySlug?: string;
   search?: string;
+  managerId?: string;
+  from?: string;
+  to?: string;
   page?: number;
   limit?: number;
 } = {}): Promise<BookingListResult | null> {
@@ -320,6 +325,7 @@ export interface ManagerPropertyInput {
   reservationAmountBDT?: number;
   featured?: boolean;
   published?: boolean;
+  features?: Array<{ name: string; description?: string; category?: string; image?: string }>;
 }
 
 export interface ManagerPropertyListResult {
@@ -395,6 +401,7 @@ export interface CategoryInfo {
   label: string;
   description: string;
   propertyCount: number;
+  image: string;
 }
 
 export async function listCategories(): Promise<CategoryInfo[]> {
@@ -404,7 +411,7 @@ export async function listCategories(): Promise<CategoryInfo[]> {
 
 /* ---------------- Admin helpers (categories, users, audit, properties) ---------------- */
 
-export interface AdminCategory extends CategoryInfo {}
+export type AdminCategory = CategoryInfo;
 
 export async function adminListCategories(): Promise<AdminCategory[]> {
   const result = await adminFetch<{ categories: AdminCategory[] }>("/admin/categories");
@@ -415,6 +422,7 @@ export async function adminCreateCategory(input: {
   slug: string;
   label: string;
   description?: string;
+  image?: string;
 }): Promise<{ ok: boolean; status: number; error?: string }> {
   const result = await adminFetch<{ error?: string }>("/admin/categories", {
     method: "POST",
@@ -425,7 +433,7 @@ export async function adminCreateCategory(input: {
 
 export async function adminUpdateCategory(
   id: string,
-  input: { slug?: string; label?: string; description?: string },
+  input: { slug?: string; label?: string; description?: string; image?: string },
 ): Promise<{ ok: boolean; status: number; error?: string }> {
   const result = await adminFetch<{ error?: string }>(`/admin/categories/${id}`, {
     method: "PATCH",
@@ -521,5 +529,16 @@ export async function adminListProperties(params: {
 
 export async function adminDeleteProperty(id: string): Promise<boolean> {
   const result = await adminFetch(`/admin/properties/${id}`, { method: "DELETE" });
+  return result.ok;
+}
+
+export async function adminUpdateProperty(
+  id: string,
+  input: Partial<ManagerPropertyInput> & { published?: boolean },
+): Promise<boolean> {
+  const result = await adminFetch(`/admin/properties/${id}`, {
+    method: "PATCH",
+    body: JSON.stringify(input),
+  });
   return result.ok;
 }

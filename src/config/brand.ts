@@ -60,8 +60,9 @@ export const brandConfig: BrandConfig = {
   },
   menu: {
     quickLinks: [
-      { label: "The Brand", href: "/the-brand" },
-      { label: "News and Events", href: "/news" },
+      { label: "Home", href: "/" },
+      { label: "About Us", href: "/about" },
+      { label: "Properties", href: "/properties" },
       { label: "Contact", href: "/contact" },
     ],
     properties: [
@@ -71,9 +72,9 @@ export const brandConfig: BrandConfig = {
       { label: "Land", href: "/properties/land" },
     ],
     services: [
-      { label: "Interior Design", href: "/services/interior-design" },
-      { label: "Facility Maintenance", href: "/services/facility-maintenance" },
-      { label: "Careers", href: "/careers" },
+      { label: "Interior Design", href: "/contact" },
+      { label: "Facility Maintenance", href: "/contact" },
+      { label: "Careers", href: "/contact" },
       { label: "Contact Us", href: "/contact" },
     ],
   },
@@ -82,8 +83,8 @@ export const brandConfig: BrandConfig = {
     headline: "Homes shaped by light, land and lasting craft.",
     subline:
       "Residential, commercial, condominium and land projects — explored online, visited in person, and reserved with confidence.",
-    featuredLabel: "Discover featured residences",
-    featuredHref: "/properties/residential",
+    featuredLabel: "Explore Properties",
+    featuredHref: "/properties",
   },
   footerNote:
     "Sample contact details shown until real business information is added in Site Content.",

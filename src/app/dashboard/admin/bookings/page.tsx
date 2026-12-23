@@ -12,7 +12,9 @@ import {
 } from "@/components/dashboard/booking-ui";
 import {
   BOOKING_STATUS_LABELS,
+  adminListUsers,
   listBookings,
+  type AdminUser,
   type Booking,
   type BookingStatus,
 } from "@/lib/bookings-api";
@@ -23,6 +25,10 @@ function AdminBookingsList() {
   const searchParams = useSearchParams();
   const statusFilter = searchParams.get("status") ?? "";
   const paymentFilter = searchParams.get("paymentStatus") ?? "";
+  const managerFilter = searchParams.get("managerId") ?? "";
+  const fromDate = searchParams.get("from") ?? "";
+  const toDate = searchParams.get("to") ?? "";
+  const [managers, setManagers] = useState<AdminUser[]>([]);
   const search = searchParams.get("search") ?? "";
   const page = Math.max(1, Number.parseInt(searchParams.get("page") ?? "1", 10) || 1);
 
@@ -34,10 +40,26 @@ function AdminBookingsList() {
   useEffect(() => {
     let cancelled = false;
     (async () => {
+      const users = await adminListUsers("");
+      if (!cancelled && users) {
+        setManagers(users.filter((u) => u.role === "manager"));
+      }
+    })();
+    return () => {
+      cancelled = true;
+    };
+  }, []);
+
+  useEffect(() => {
+    let cancelled = false;
+    (async () => {
       const result = await listBookings({
         status: statusFilter || undefined,
         paymentStatus: paymentFilter || undefined,
         search: search || undefined,
+        managerId: managerFilter || undefined,
+        from: fromDate || undefined,
+        to: toDate || undefined,
         page,
         limit: 12,
       });
@@ -54,7 +76,7 @@ function AdminBookingsList() {
     return () => {
       cancelled = true;
     };
-  }, [statusFilter, paymentFilter, search, page]);
+  }, [statusFilter, paymentFilter, search, managerFilter, fromDate, toDate, page]);
 
   function updateParams(next: Record<string, string>) {
     const params = new URLSearchParams(searchParams.toString());
@@ -111,6 +133,39 @@ function AdminBookingsList() {
             <option value="failed">Failed</option>
             <option value="refunded">Refunded</option>
           </select>
+        </label>
+        <label className="flex flex-col gap-1.5">
+          <span className="text-[11px] font-semibold tracking-[0.2em] text-ink/55 uppercase">Manager</span>
+          <select
+            value={managerFilter}
+            onChange={(e) => updateParams({ managerId: e.target.value })}
+            className="rounded-full border border-ink/20 bg-white px-4 py-2.5 text-sm"
+          >
+            <option value="">All managers</option>
+            {managers.map((manager) => (
+              <option key={manager.id} value={manager.id}>
+                {manager.name}
+              </option>
+            ))}
+          </select>
+        </label>
+        <label className="flex flex-col gap-1.5">
+          <span className="text-[11px] font-semibold tracking-[0.2em] text-ink/55 uppercase">From</span>
+          <input
+            type="date"
+            value={fromDate}
+            onChange={(e) => updateParams({ from: e.target.value })}
+            className="rounded-full border border-ink/20 bg-white px-4 py-2.5 text-sm"
+          />
+        </label>
+        <label className="flex flex-col gap-1.5">
+          <span className="text-[11px] font-semibold tracking-[0.2em] text-ink/55 uppercase">To</span>
+          <input
+            type="date"
+            value={toDate}
+            onChange={(e) => updateParams({ to: e.target.value })}
+            className="rounded-full border border-ink/20 bg-white px-4 py-2.5 text-sm"
+          />
         </label>
         <label className="flex min-w-52 flex-col gap-1.5">
           <span className="text-[11px] font-semibold tracking-[0.2em] text-ink/55 uppercase">Search</span>

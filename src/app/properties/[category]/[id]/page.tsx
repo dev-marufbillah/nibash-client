@@ -58,6 +58,7 @@ function specRows(property: Property): Array<[string, string]> {
     ["Bathrooms", property.baths ? String(property.baths) : null],
     ["Size", property.sizeSqft ? `${property.sizeSqft.toLocaleString("en-US")} sq ft` : null],
     ["Price", property.priceText || null],
+    ["Managed by", property.managerName || null],
   ];
   return rows.filter((row): row is [string, string] => Boolean(row[1]));
 }
@@ -203,7 +204,37 @@ export default async function PropertyDetailPage({ params }: { params: Params })
                 `${property.name} is a ${property.categoryLabel} project in ${property.area}, ${property.city}. Our team can share plans, availability and visit slots on request.`}
             </p>
 
-            {property.amenities.length > 0 ? (
+            {property.features.length > 0 ? (
+              <>
+                <h3 className="mt-10 font-display text-xl tracking-[0.06em] uppercase">
+                  Included features
+                </h3>
+                <ul className="mt-6 grid gap-4 sm:grid-cols-2">
+                  {property.features.map((feature) => (
+                    <li key={feature.name} className="border border-ink/10 bg-white/70 p-5">
+                      {feature.image ? (
+                        // eslint-disable-next-line @next/next/no-img-element
+                        <img
+                          src={feature.image}
+                          alt={feature.name}
+                          loading="lazy"
+                          className="mb-4 h-36 w-full object-cover"
+                        />
+                      ) : null}
+                      {feature.category ? (
+                        <p className="text-[10px] font-semibold tracking-[0.28em] text-bronze uppercase">
+                          {feature.category}
+                        </p>
+                      ) : null}
+                      <h4 className="mt-1 font-display text-lg">{feature.name}</h4>
+                      {feature.description ? (
+                        <p className="mt-1 text-sm leading-relaxed text-ink/65">{feature.description}</p>
+                      ) : null}
+                    </li>
+                  ))}
+                </ul>
+              </>
+            ) : property.amenities.length > 0 ? (
               <>
                 <h3 className="mt-10 font-display text-xl tracking-[0.06em] uppercase">
                   Amenities

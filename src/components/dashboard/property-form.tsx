@@ -16,10 +16,10 @@ import { uploadConfigured, uploadMedia, validateMediaFile } from "@/lib/upload";
 const PROPERTY_STATUSES = ["Handover-ready", "Ongoing", "Upcoming", "Completed"] as const;
 
 const DEFAULT_CATEGORIES: CategoryInfo[] = [
-  { id: "residential", slug: "residential", label: "Residential", description: "", propertyCount: 0 },
-  { id: "commercial", slug: "commercial", label: "Commercial", description: "", propertyCount: 0 },
-  { id: "condominium", slug: "condominium", label: "Condominium", description: "", propertyCount: 0 },
-  { id: "land", slug: "land", label: "Land", description: "", propertyCount: 0 },
+  { id: "residential", slug: "residential", label: "Residential", description: "", propertyCount: 0, image: "" },
+  { id: "commercial", slug: "commercial", label: "Commercial", description: "", propertyCount: 0, image: "" },
+  { id: "condominium", slug: "condominium", label: "Condominium", description: "", propertyCount: 0, image: "" },
+  { id: "land", slug: "land", label: "Land", description: "", propertyCount: 0, image: "" },
 ];
 
 function slugify(input: string): string {
@@ -89,6 +89,7 @@ export function ManagerPropertyForm({
   const [status, setStatus] = useState(initial?.status ?? "Handover-ready");
   const [description, setDescription] = useState(initial?.description ?? "");
   const [amenitiesText, setAmenitiesText] = useState((initial?.amenities ?? []).join("\n"));
+  const [features, setFeatures] = useState(initial?.features ?? []);
   const [imagesText, setImagesText] = useState((initial?.images ?? []).join("\n"));
   const [beds, setBeds] = useState(initial?.beds === null || initial?.beds === undefined ? "" : String(initial.beds));
   const [baths, setBaths] = useState(initial?.baths === null || initial?.baths === undefined ? "" : String(initial.baths));
@@ -162,6 +163,14 @@ export function ManagerPropertyForm({
       status,
       description: description.trim(),
       amenities: linesToList(amenitiesText),
+      features: features
+        .filter((f) => f.name.trim())
+        .map((f) => ({
+          name: f.name.trim(),
+          description: f.description.trim() || undefined,
+          category: f.category.trim() || undefined,
+          image: f.image.trim() || undefined,
+        })),
       images: linesToList(imagesText),
       beds: numberOrNull(beds),
       baths: numberOrNull(baths),
@@ -190,6 +199,10 @@ export function ManagerPropertyForm({
           : (result.error ?? "Could not save this property."),
       );
     }
+  }
+
+  function updateFeature(index: number, field: "name" | "description" | "category" | "image", value: string) {
+    setFeatures((prev) => prev.map((f, i) => (i === index ? { ...f, [field]: value } : f)));
   }
 
   const imageUrls = linesToList(imagesText);
@@ -265,6 +278,26 @@ export function ManagerPropertyForm({
           Features / amenities (one per line)
           <textarea value={amenitiesText} onChange={(e) => setAmenitiesText(e.target.value)} rows={5} className={inputClass} placeholder={"Rooftop terrace\nChildren's play area\n24/7 security"} />
         </label>
+        <div className="sm:col-span-2">
+          <span className={labelClass}>Included features (with details)</span>
+          <div className="mt-2 space-y-3">
+            {features.map((feature, index) => (
+              <div key={index} className="grid gap-2 rounded-2xl border border-ink/10 p-3 sm:grid-cols-2">
+                <input value={feature.name} onChange={(e) => updateFeature(index, "name", e.target.value)} className={inputClass} placeholder="Feature name *" aria-label="Feature name" />
+                <input value={feature.category} onChange={(e) => updateFeature(index, "category", e.target.value)} className={inputClass} placeholder="Category (optional)" aria-label="Feature category" />
+                <input value={feature.description} onChange={(e) => updateFeature(index, "description", e.target.value)} className={inputClass + " sm:col-span-2"} placeholder="Short description (optional)" aria-label="Feature description" />
+                <input value={feature.image} onChange={(e) => updateFeature(index, "image", e.target.value)} className={inputClass + " sm:col-span-2"} placeholder="Image URL (optional)" aria-label="Feature image URL" />
+                <button type="button" onClick={() => setFeatures((prev) => prev.filter((_, i) => i !== index))} className="justify-self-start text-[11px] font-semibold tracking-[0.2em] text-ink/55 uppercase transition-colors hover:text-bronze">
+                  Remove feature
+                </button>
+              </div>
+            ))}
+          </div>
+          <button type="button" onClick={() => setFeatures((prev) => [...prev, { name: "", description: "", category: "", image: "" }])} className="mt-3 rounded-full border border-ink/25 px-5 py-2.5 text-[11px] font-semibold tracking-[0.2em] uppercase transition-colors hover:border-bronze hover:text-bronze">
+            + Add feature
+          </button>
+          <p className="mt-2 text-xs text-ink/55">Shown as feature cards on the property page. Leave empty to use the simple list above.</p>
+        </div>
         <label className={labelClass}>
           Bedrooms
           <input type="number" min={0} max={50} value={beds} onChange={(e) => setBeds(e.target.value)} className={inputClass} placeholder="3" />

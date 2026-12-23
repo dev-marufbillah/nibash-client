@@ -3,19 +3,22 @@
 import Link from "next/link";
 import { useEffect, useMemo, useState } from "react";
 import { BookingSkeleton, BookingStatusChip, PaymentStatusChip } from "@/components/dashboard/booking-ui";
-import { formatBDT, listBookings, listPayments, type Booking } from "@/lib/bookings-api";
+import { formatBDT, listBookings, listManagerProperties, listPayments, type Booking } from "@/lib/bookings-api";
 
 export default function ManagerOverviewPage() {
   const [bookings, setBookings] = useState<Booking[] | null>(null);
   const [revenueBDT, setRevenueBDT] = useState<number | null>(null);
+  const [paidCount, setPaidCount] = useState<number | null>(null);
+  const [propertyTotal, setPropertyTotal] = useState<number | null>(null);
   const [error, setError] = useState(false);
 
   useEffect(() => {
     let cancelled = false;
     (async () => {
-      const [bookingResult, paymentResult] = await Promise.all([
+      const [bookingResult, paymentResult, propertyResult] = await Promise.all([
         listBookings({ limit: 100 }),
         listPayments({ status: "paid", limit: 100 }),
+        listManagerProperties({ limit: 1 }),
       ]);
       if (cancelled) return;
       if (bookingResult) {
@@ -27,6 +30,10 @@ export default function ManagerOverviewPage() {
         setRevenueBDT(
           paymentResult.transactions.reduce((sum, tx) => sum + tx.amountBDT, 0),
         );
+        setPaidCount(paymentResult.transactions.length);
+      }
+      if (propertyResult) {
+        setPropertyTotal(propertyResult.total);
       }
     })();
     return () => {
@@ -38,6 +45,8 @@ export default function ManagerOverviewPage() {
     const list = bookings ?? [];
     const today = new Date().toISOString().slice(0, 10);
     return {
+      totalRequests: list.length,
+      confirmed: list.filter((b) => b.status === "confirmed").length,
       pending: list.filter((b) => b.status === "pending").length,
       today: list.filter((b) => b.visitDate === today && b.status !== "cancelled" && b.status !== "rejected").length,
       inProgress: list.filter((b) => b.status === "in_progress" || b.status === "preparation").length,
@@ -73,15 +82,21 @@ export default function ManagerOverviewPage() {
         <>
           <div className="mt-10 grid gap-4 sm:grid-cols-2 xl:grid-cols-3">
             {[
+              { label: "Total properties", value: propertyTotal === null ? "—" : String(propertyTotal), hint: "Your listings (published + draft)" },
+              { label: "Booking requests", value: String(stats.totalRequests), hint: "All visit requests received" },
               { label: "Pending requests", value: String(stats.pending), hint: "Waiting for your decision" },
-              { label: "Visits today", value: String(stats.today), hint: "Scheduled for today" },
-              { label: "In preparation / progress", value: String(stats.inProgress), hint: "Currently active visits" },
+              { label: "Confirmed bookings", value: String(stats.confirmed), hint: "Accepted, not yet started" },
               { label: "Completed visits", value: String(stats.completed), hint: "All finished visits" },
               { label: "Awaiting payment", value: String(stats.awaiting), hint: "Completed, not yet paid" },
               {
-                label: "Revenue collected",
+                label: "Total revenue received",
                 value: revenueBDT === null ? "—" : formatBDT(revenueBDT),
                 hint: "Paid reservation amounts",
+              },
+              {
+                label: "Successful transactions",
+                value: paidCount === null ? "—" : String(paidCount),
+                hint: "Completed online payments",
               },
             ].map((card) => (
               <div key={card.label} className="rounded-3xl border border-ink/10 bg-white/70 p-5">

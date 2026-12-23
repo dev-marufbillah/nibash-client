@@ -1,7 +1,7 @@
 "use client";
 
 import { AnimatePresence, motion } from "motion/react";
-import { ArrowRight, ArrowUpRight, Menu, MessageCircle, Phone, Search, X } from "lucide-react";
+import { ArrowRight, ArrowUpRight, ChevronDown, LayoutDashboard, LogOut, Menu, MessageCircle, Phone, Search, UserRound, X } from "lucide-react";
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
 import { useCallback, useEffect, useState, type FormEvent } from "react";
@@ -9,6 +9,8 @@ import { Logo, LogoMark } from "@/components/brand/logo";
 import { getSocialLinks } from "@/components/brand/social-icons";
 import { NewsletterForm } from "@/components/layout/newsletter-form";
 import { ThemeToggle } from "@/components/layout/theme-toggle";
+import { fetchMe } from "@/lib/admin-api";
+import { signOut, useSession } from "@/lib/auth-client";
 import { brandConfig, type BrandConfig } from "@/config/brand";
 import { fadeUp, overlayPanel, staggerContainer } from "@/lib/motion-presets";
 import { cn } from "@/lib/utils";
@@ -34,6 +36,35 @@ export function Header({ brand = brandConfig, pathname = "/" }: HeaderProps) {
   const [menuOpen, setMenuOpen] = useState(false);
   const [searchOpen, setSearchOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
+  const { data: session } = useSession();
+  const [accountOpen, setAccountOpen] = useState(false);
+  const [accountRole, setAccountRole] = useState("customer");
+  const sessionUserId = session?.user?.id ?? "";
+
+  useEffect(() => {
+    if (!sessionUserId) return;
+    let cancelled = false;
+    (async () => {
+      const me = await fetchMe();
+      if (!cancelled && me?.role) setAccountRole(me.role);
+    })();
+    return () => {
+      cancelled = true;
+    };
+  }, [sessionUserId]);
+
+  const dashboardHref =
+    accountRole === "admin"
+      ? "/dashboard/admin"
+      : accountRole === "manager"
+        ? "/dashboard/manager"
+        : "/dashboard/customer";
+
+  async function handleLogout() {
+    setAccountOpen(false);
+    await signOut();
+    router.push("/");
+  }
   const socials = getSocialLinks(brand);
 
   const lightTop = pathname === "/" && !scrolled;
@@ -147,12 +178,93 @@ export function Header({ brand = brandConfig, pathname = "/" }: HeaderProps) {
               <Search className="h-[18px] w-[18px]" aria-hidden />
               <span className="hidden lg:inline">Search</span>
             </button>
-            <Link
-              href="/profile"
-              className="hidden text-[11px] font-semibold tracking-[0.3em] uppercase underline-offset-4 transition-colors hover:text-bronze hover:underline xl:inline"
-            >
-              Login
-            </Link>
+            {session?.user ? (
+              <div className="relative">
+                <button
+                  type="button"
+                  onClick={() => setAccountOpen((v) => !v)}
+                  aria-expanded={accountOpen}
+                  aria-haspopup="menu"
+                  aria-label="Account menu"
+                  className="inline-flex items-center gap-2 transition-colors hover:text-bronze"
+                >
+                  {session.user.image ? (
+                    // eslint-disable-next-line @next/next/no-img-element
+                    <img
+                      src={session.user.image}
+                      alt=""
+                      className="h-9 w-9 rounded-full border border-ink/20 object-cover"
+                    />
+                  ) : (
+                    <span className="inline-flex h-9 w-9 items-center justify-center rounded-full bg-ink text-xs font-semibold text-paper">
+                      {(session.user.name ?? "U").charAt(0).toUpperCase()}
+                    </span>
+                  )}
+                  <span className="hidden max-w-28 truncate text-[11px] font-semibold tracking-[0.2em] uppercase lg:inline">
+                    {session.user.name?.split(" ")[0]}
+                  </span>
+                  <ChevronDown className="h-4 w-4" aria-hidden />
+                </button>
+                {accountOpen ? (
+                  <>
+                    <button
+                      type="button"
+                      aria-label="Close account menu"
+                      className="fixed inset-0 z-10 cursor-default"
+                      onClick={() => setAccountOpen(false)}
+                    />
+                    <div
+                      role="menu"
+                      className="absolute right-0 z-20 mt-3 w-64 rounded-2xl border border-ink/15 bg-paper p-2 text-ink shadow-xl"
+                    >
+                      <div className="border-b border-ink/10 px-3 py-2.5">
+                        <p className="truncate text-sm font-semibold">{session.user.name}</p>
+                        <p className="truncate text-xs text-ink/55">{session.user.email}</p>
+                      </div>
+                      <Link
+                        href={dashboardHref}
+                        role="menuitem"
+                        onClick={() => setAccountOpen(false)}
+                        className="flex items-center gap-2.5 rounded-xl px-3 py-2.5 text-sm transition-colors hover:bg-ink/5"
+                      >
+                        <LayoutDashboard className="h-4 w-4 text-bronze" aria-hidden /> My Dashboard
+                      </Link>
+                      <Link
+                        href="/profile"
+                        role="menuitem"
+                        onClick={() => setAccountOpen(false)}
+                        className="flex items-center gap-2.5 rounded-xl px-3 py-2.5 text-sm transition-colors hover:bg-ink/5"
+                      >
+                        <UserRound className="h-4 w-4 text-bronze" aria-hidden /> My Profile
+                      </Link>
+                      <button
+                        type="button"
+                        role="menuitem"
+                        onClick={() => void handleLogout()}
+                        className="flex w-full items-center gap-2.5 rounded-xl px-3 py-2.5 text-sm transition-colors hover:bg-ink/5"
+                      >
+                        <LogOut className="h-4 w-4 text-bronze" aria-hidden /> Logout
+                      </button>
+                    </div>
+                  </>
+                ) : null}
+              </div>
+            ) : (
+              <>
+                <Link
+                  href="/login"
+                  className="hidden text-[11px] font-semibold tracking-[0.3em] uppercase underline-offset-4 transition-colors hover:text-bronze hover:underline xl:inline"
+                >
+                  Login
+                </Link>
+                <Link
+                  href="/register"
+                  className="hidden items-center border border-ink/30 px-4 py-2 text-[11px] font-semibold tracking-[0.28em] uppercase transition-colors hover:border-bronze hover:text-bronze xl:inline-flex"
+                >
+                  Register
+                </Link>
+              </>
+            )}
             <a
               href="#newsletter"
               className="hidden text-[11px] font-semibold tracking-[0.3em] uppercase underline-offset-4 transition-colors hover:text-bronze hover:underline xl:inline"

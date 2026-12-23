@@ -1,5 +1,7 @@
 "use client";
 
+import { useConfirm } from "@/components/dashboard/confirm-dialog";
+
 import Link from "next/link";
 import { useParams, useRouter } from "next/navigation";
 import { useCallback, useEffect, useState } from "react";
@@ -45,6 +47,7 @@ export function BookingManageDetail({
   backHref: string;
   backLabel: string;
 }) {
+  const confirmDialog = useConfirm();
   const params = useParams<{ id: string }>();
   const bookingId = params.id;
   const router = useRouter();
@@ -74,7 +77,7 @@ export function BookingManageDetail({
 
   async function handleStatus(status: BookingStatus) {
     if (!booking) return;
-    if (status === "rejected" && !window.confirm("Reject this visit request?")) return;
+    if (status === "rejected" && !(await confirmDialog("Reject this visit request?", { confirmLabel: "Reject visit", danger: true }))) return;
     setBusy(true);
     const result = await updateBookingStatus(booking.id, status, note.trim());
     setBusy(false);
@@ -89,7 +92,7 @@ export function BookingManageDetail({
 
   async function handleCancel() {
     if (!booking) return;
-    if (!window.confirm("Cancel this visit?")) return;
+    if (!(await confirmDialog("Cancel this visit?", { confirmLabel: "Cancel visit", danger: true }))) return;
     setBusy(true);
     const ok = await cancelBooking(booking.id, note.trim());
     setBusy(false);

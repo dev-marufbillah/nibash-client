@@ -1,5 +1,7 @@
 "use client";
 
+import { useConfirm } from "@/components/dashboard/confirm-dialog";
+
 import Link from "next/link";
 import { useParams, useRouter } from "next/navigation";
 import { useCallback, useEffect, useState } from "react";
@@ -31,6 +33,7 @@ function DetailRow({ label, value }: { label: string; value: string }) {
 }
 
 export default function CustomerBookingDetailPage() {
+  const confirmDialog = useConfirm();
   const params = useParams<{ id: string }>();
   const bookingId = params.id;
   const router = useRouter();
@@ -64,7 +67,7 @@ export default function CustomerBookingDetailPage() {
 
   async function handleCancel() {
     if (!booking) return;
-    if (!window.confirm(`Cancel your visit to ${booking.propertyName}?`)) return;
+    if (!(await confirmDialog(`Cancel your visit to ${booking.propertyName}?`, { confirmLabel: "Cancel visit", danger: true }))) return;
     setBusy(true);
     const ok = await cancelBooking(booking.id);
     setBusy(false);

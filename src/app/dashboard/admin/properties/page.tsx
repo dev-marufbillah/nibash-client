@@ -1,17 +1,21 @@
 "use client";
 
+import { useConfirm } from "@/components/dashboard/confirm-dialog";
+
 import Link from "next/link";
 import { useEffect, useState } from "react";
 import { toast } from "sonner";
 import { EmptyState } from "@/components/dashboard/booking-ui";
 import {
   adminDeleteProperty,
+  adminUpdateProperty,
   adminListProperties,
   formatBDT,
 } from "@/lib/bookings-api";
 import type { Property } from "@/lib/properties";
 
 export default function AdminPropertiesPage() {
+  const confirmDialog = useConfirm();
   const [properties, setProperties] = useState<Property[] | null>(null);
   const [error, setError] = useState(false);
   const [search, setSearch] = useState("");
@@ -41,8 +45,22 @@ export default function AdminPropertiesPage() {
     };
   }, [appliedSearch, publishedFilter]);
 
+  async function handleTogglePublished(property: Property) {
+    setBusySlug(property.slug);
+    const ok = await adminUpdateProperty(property.slug, { published: !property.published });
+    setBusySlug(null);
+    if (ok) {
+      toast.success(property.published ? "Property unpublished" : "Property published");
+      setProperties((prev) =>
+        (prev ?? []).map((p) => (p.slug === property.slug ? { ...p, published: !p.published } : p)),
+      );
+    } else {
+      toast.error("Could not update visibility.");
+    }
+  }
+
   async function handleDelete(property: Property) {
-    if (!window.confirm(`Delete "${property.name}"? This cannot be undone.`)) return;
+    if (!(await confirmDialog(`Delete "${property.name}"? Properties with bookings will be archived instead of deleted, so booking history stays intact.`, { confirmLabel: "Delete / archive", danger: true }))) return;
     setBusySlug(property.slug);
     const ok = await adminDeleteProperty(property.slug);
     setBusySlug(null);
@@ -170,6 +188,14 @@ export default function AdminPropertiesPage() {
                       View public page
                     </Link>
                   ) : null}
+                  <button
+                    type="button"
+                    disabled={busySlug === property.slug}
+                    onClick={() => void handleTogglePublished(property)}
+                    className="rounded-full border border-ink/25 px-5 py-2.5 text-[11px] font-semibold tracking-[0.2em] uppercase transition-colors hover:border-bronze hover:text-bronze disabled:opacity-60"
+                  >
+                    {property.published ? "Unpublish" : "Publish"}
+                  </button>
                   <button
                     type="button"
                     disabled={busySlug === property.slug}

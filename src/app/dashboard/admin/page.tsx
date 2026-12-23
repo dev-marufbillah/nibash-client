@@ -50,6 +50,8 @@ export default function AdminOverviewPage() {
     { label: "Customers", value: stats ? String(stats.users?.customers ?? 0) : "—" },
     { label: "Published properties", value: stats ? String(stats.properties?.published ?? 0) : "—" },
     { label: "Total bookings", value: analytics ? String(analytics.totals.bookings) : "—" },
+    { label: "Total managers", value: analytics ? String(analytics.totals.managers ?? 0) : "—" },
+    { label: "Completed visits", value: analytics ? String(analytics.totals.completedBookings ?? 0) : "—" },
     {
       label: "Revenue collected",
       value: analytics ? formatBDT(analytics.totals.revenueBDT) : "—",

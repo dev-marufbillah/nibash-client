@@ -1,5 +1,7 @@
 "use client";
 
+import { useConfirm } from "@/components/dashboard/confirm-dialog";
+
 import Link from "next/link";
 import { usePathname, useRouter, useSearchParams } from "next/navigation";
 import { Suspense, useCallback, useEffect, useState } from "react";
@@ -23,6 +25,7 @@ import {
 } from "@/lib/bookings-api";
 
 function BookingsList() {
+  const confirmDialog = useConfirm();
   const router = useRouter();
   const pathname = usePathname();
   const searchParams = useSearchParams();
@@ -92,7 +95,7 @@ function BookingsList() {
   }
 
   async function handleCancel(booking: Booking) {
-    if (!window.confirm(`Cancel your visit to ${booking.propertyName} on ${booking.visitDate}?`)) {
+    if (!(await confirmDialog(`Cancel your visit to ${booking.propertyName} on ${booking.visitDate}?`, { confirmLabel: "Cancel visit", danger: true }))) {
       return;
     }
     setBusyId(booking.id);

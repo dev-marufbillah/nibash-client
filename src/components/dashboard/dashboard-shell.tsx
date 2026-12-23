@@ -188,6 +188,12 @@ function ShellInner({ children }: { children: ReactNode }) {
           >
             Back to Home
           </Link>
+          <Link
+            href="/unauthorized"
+            className="rounded-full border border-ink/25 px-7 py-3 text-[11px] font-semibold tracking-[0.25em] uppercase transition-colors hover:border-bronze hover:text-bronze"
+          >
+            About account access
+          </Link>
         </div>
       </div>
     );

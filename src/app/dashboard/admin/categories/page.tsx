@@ -1,5 +1,7 @@
 "use client";
 
+import { useConfirm } from "@/components/dashboard/confirm-dialog";
+
 import { useCallback, useEffect, useState } from "react";
 import { toast } from "sonner";
 import { EmptyState } from "@/components/dashboard/booking-ui";
@@ -16,15 +18,18 @@ const inputClass =
 const labelClass = "block text-[11px] font-semibold tracking-[0.2em] text-ink/55 uppercase";
 
 export default function AdminCategoriesPage() {
+  const confirmDialog = useConfirm();
   const [categories, setCategories] = useState<AdminCategory[] | null>(null);
   const [error, setError] = useState(false);
   const [slug, setSlug] = useState("");
   const [label, setLabel] = useState("");
   const [description, setDescription] = useState("");
+  const [image, setImage] = useState("");
   const [creating, setCreating] = useState(false);
   const [editingSlug, setEditingSlug] = useState<string | null>(null);
   const [editLabel, setEditLabel] = useState("");
   const [editDescription, setEditDescription] = useState("");
+  const [editImage, setEditImage] = useState("");
   const [busyKey, setBusyKey] = useState<string | null>(null);
 
   const load = useCallback(async () => {
@@ -53,6 +58,7 @@ export default function AdminCategoriesPage() {
       slug: slug.trim(),
       label: label.trim(),
       description: description.trim() || undefined,
+      image: image.trim() || undefined,
     });
     setCreating(false);
     if (result.ok) {
@@ -70,6 +76,7 @@ export default function AdminCategoriesPage() {
     setEditingSlug(category.slug);
     setEditLabel(category.label);
     setEditDescription(category.description);
+    setEditImage(category.image ?? "");
   }
 
   async function handleSaveEdit(category: AdminCategory) {
@@ -77,6 +84,7 @@ export default function AdminCategoriesPage() {
     const result = await adminUpdateCategory(category.id || category.slug, {
       label: editLabel.trim(),
       description: editDescription.trim(),
+      image: editImage.trim() || undefined,
     });
     setBusyKey(null);
     if (result.ok) {
@@ -90,9 +98,10 @@ export default function AdminCategoriesPage() {
 
   async function handleDelete(category: AdminCategory) {
     if (
-      !window.confirm(
+      !(await confirmDialog(
         `Delete category "${category.label}"? This is blocked while properties use it.`,
-      )
+        { confirmLabel: "Delete category", danger: true },
+      ))
     ) {
       return;
     }
@@ -149,6 +158,15 @@ export default function AdminCategoriesPage() {
             className={inputClass}
           />
         </label>
+        <label className={labelClass}>
+          Image URL
+          <input
+            value={image}
+            onChange={(e) => setImage(e.target.value)}
+            placeholder="https://… (optional)"
+            className={inputClass}
+          />
+        </label>
         <div className="sm:col-span-3">
           <button
             type="submit"
@@ -192,6 +210,15 @@ export default function AdminCategoriesPage() {
                         className={inputClass}
                       />
                     </label>
+                    <label className={`${labelClass} sm:col-span-2`}>
+                      Image URL
+                      <input
+                        value={editImage}
+                        onChange={(e) => setEditImage(e.target.value)}
+                        placeholder="https://… (optional)"
+                        className={inputClass}
+                      />
+                    </label>
                     <div className="flex gap-2.5 sm:col-span-2">
                       <button
                         type="button"
@@ -214,6 +241,15 @@ export default function AdminCategoriesPage() {
                   <>
                     <div className="flex flex-wrap items-start justify-between gap-3">
                       <div>
+                        {category.image ? (
+                          // eslint-disable-next-line @next/next/no-img-element
+                          <img
+                            src={category.image}
+                            alt=""
+                            loading="lazy"
+                            className="mb-3 h-16 w-full rounded-2xl object-cover"
+                          />
+                        ) : null}
                         <h2 className="font-display text-xl text-ink">{category.label}</h2>
                         <p className="mt-1 text-sm text-ink/60">
                           slug: <span className="font-mono">{category.slug}</span>

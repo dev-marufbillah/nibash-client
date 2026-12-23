@@ -1,5 +1,7 @@
 "use client";
 
+import { useConfirm } from "@/components/dashboard/confirm-dialog";
+
 import Link from "next/link";
 import { usePathname, useRouter, useSearchParams } from "next/navigation";
 import { Suspense, useCallback, useEffect, useMemo, useState } from "react";
@@ -20,6 +22,7 @@ const STATUS_STYLES: Record<Transaction["status"], string> = {
 };
 
 function AdminTransactionsList() {
+  const confirmDialog = useConfirm();
   const router = useRouter();
   const pathname = usePathname();
   const searchParams = useSearchParams();
@@ -67,7 +70,7 @@ function AdminTransactionsList() {
   }, [transactions]);
 
   async function handleRefund(tx: Transaction) {
-    if (!window.confirm(`Refund ${formatBDT(tx.amountBDT)} for this transaction?`)) return;
+    if (!(await confirmDialog(`Refund ${formatBDT(tx.amountBDT)} for this transaction?`, { confirmLabel: "Refund", danger: true }))) return;
     setBusyId(tx.id);
     const result = await refundPayment(tx.id);
     setBusyId(null);
