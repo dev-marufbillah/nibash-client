@@ -3,6 +3,9 @@ import { Suspense } from "react";
 import Link from "next/link";
 import { categories } from "@/config/brand";
 import { PropertyCard } from "@/components/properties/property-card";
+import { ListingsViewToggle } from "@/components/properties/listings-view-toggle";
+import { RecentlyViewedRail } from "@/components/properties/recently-viewed-rail";
+import type { ListingMapPoint } from "@/components/properties/listings-map";
 import { getProperties } from "@/lib/properties";
 
 export const metadata: Metadata = {
@@ -36,6 +39,17 @@ async function PropertiesContent({ searchParams }: { searchParams: SearchParams 
 
   const result = await getProperties({ search, category, city, status, page, limit: 12 });
   const { properties, total, pages } = result;
+  const mapPoints: ListingMapPoint[] = properties
+    .filter((property) => property.lat !== null && property.lng !== null)
+    .map((property) => ({
+      name: property.name,
+      area: property.area,
+      city: property.city,
+      categorySlug: property.categorySlug,
+      slug: property.slug,
+      lat: property.lat as number,
+      lng: property.lng as number,
+    }));
 
   const pageHref = (target: number) => {
     const query = new URLSearchParams();
@@ -139,6 +153,7 @@ async function PropertiesContent({ searchParams }: { searchParams: SearchParams 
 
         {properties.length > 0 ? (
           <>
+            <ListingsViewToggle points={mapPoints} totalCount={total}>
             <div className="mt-12 grid gap-x-8 gap-y-12 sm:grid-cols-2 lg:grid-cols-3">
               {properties.map((property) => (
                 <PropertyCard key={property.id} property={property} />
@@ -171,6 +186,8 @@ async function PropertiesContent({ searchParams }: { searchParams: SearchParams 
                 )}
               </nav>
             ) : null}
+            </ListingsViewToggle>
+            <RecentlyViewedRail />
           </>
         ) : (
           <div className="mt-16 border border-ink/10 px-6 py-16 text-center">

@@ -33,7 +33,10 @@ function LoginForm() {
       setSubmitting(false);
       return;
     }
-    router.push("/profile");
+    const callbackUrl = searchParams.get("callbackUrl") ?? "";
+    const safeCallback =
+      callbackUrl.startsWith("/") && !callbackUrl.startsWith("//") ? callbackUrl : "/profile";
+    router.push(safeCallback);
     router.refresh();
   }
 

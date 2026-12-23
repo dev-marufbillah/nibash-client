@@ -16,7 +16,10 @@ import {
 } from "lucide-react";
 import { brandConfig } from "@/config/brand";
 import { PropertyCard } from "@/components/properties/property-card";
-import { VisitRequestForm } from "@/components/properties/visit-request-form";
+import { BookVisitForm } from "@/components/properties/book-visit-form";
+import { PropertyCardActions } from "@/components/properties/property-card-actions";
+import { RecentlyViewedRecorder } from "@/components/properties/recently-viewed-recorder";
+import { RecentlyViewedRail } from "@/components/properties/recently-viewed-rail";
 import { getProperties, getProperty, type Property } from "@/lib/properties";
 
 type Params = Promise<{ category: string; id: string }>;
@@ -260,7 +263,22 @@ export default async function PropertyDetailPage({ params }: { params: Params })
           </aside>
         </div>
 
-        <VisitRequestForm propertyId={property.id} propertyName={property.name} />
+        <RecentlyViewedRecorder
+          slug={property.slug}
+          name={property.name}
+          categorySlug={property.categorySlug}
+          area={property.area}
+          city={property.city}
+        />
+        <div className="relative mt-16 h-12" aria-label="Save, compare or share this property">
+          <PropertyCardActions property={property} />
+        </div>
+        <BookVisitForm
+          propertySlug={property.slug}
+          propertyName={property.name}
+          reservationAmountBDT={property.reservationAmountBDT}
+        />
+        <RecentlyViewedRail excludeSlug={property.slug} />
 
         {related.length > 0 ? (
           <section aria-labelledby="related-heading" className="mt-20">

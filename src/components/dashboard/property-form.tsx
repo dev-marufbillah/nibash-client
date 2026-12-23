@@ -11,6 +11,7 @@ import {
   type ManagerPropertyInput,
 } from "@/lib/bookings-api";
 import type { Property } from "@/lib/properties";
+import { uploadConfigured, uploadMedia, validateMediaFile } from "@/lib/upload";
 
 const PROPERTY_STATUSES = ["Handover-ready", "Ongoing", "Upcoming", "Completed"] as const;
 
@@ -118,6 +119,34 @@ export function ManagerPropertyForm({
     setCategorySlug(nextSlug);
     const found = categories.find((c) => c.slug === nextSlug);
     if (found) setCategoryLabel(found.label);
+  }
+
+  const [uploading, setUploading] = useState(false);
+
+  async function handleFilesSelected(event: React.ChangeEvent<HTMLInputElement>) {
+    const files = Array.from(event.target.files ?? []);
+    event.target.value = "";
+    if (files.length === 0) return;
+    for (const file of files) {
+      const problem = validateMediaFile(file);
+      if (problem) {
+        toast.error(problem);
+        return;
+      }
+    }
+    setUploading(true);
+    const uploaded: string[] = [];
+    try {
+      for (const file of files) {
+        uploaded.push(await uploadMedia(file));
+      }
+      setImagesText((prev) => [...linesToList(prev), ...uploaded].join("\n"));
+      toast.success(`${uploaded.length} file(s) uploaded`);
+    } catch (error) {
+      toast.error(error instanceof Error ? error.message : "Upload failed.");
+    } finally {
+      setUploading(false);
+    }
   }
 
   async function handleSubmit(event: React.FormEvent) {
@@ -263,6 +292,25 @@ export function ManagerPropertyForm({
           Image URLs (one per line)
           <textarea value={imagesText} onChange={(e) => setImagesText(e.target.value)} rows={4} className={inputClass} placeholder="https://…/photo-1.jpg" />
         </label>
+        <div className="sm:col-span-2">
+          {uploadConfigured ? (
+            <label className="inline-flex cursor-pointer items-center gap-2 rounded-full border border-ink/25 px-5 py-2.5 text-[11px] font-semibold tracking-[0.2em] uppercase transition-colors hover:border-bronze hover:text-bronze">
+              {uploading ? "Uploading…" : "Upload photos / video"}
+              <input
+                type="file"
+                accept="image/*,video/*"
+                multiple
+                className="sr-only"
+                disabled={uploading}
+                onChange={(e) => void handleFilesSelected(e)}
+              />
+            </label>
+          ) : (
+            <p className="text-sm text-ink/55">
+              File upload is not configured yet — paste image URLs above instead.
+            </p>
+          )}
+        </div>
         {imageUrls.length > 0 ? (
           <div className="flex flex-wrap gap-3 sm:col-span-2" aria-label="Image previews">
             {imageUrls.slice(0, 6).map((url) => (

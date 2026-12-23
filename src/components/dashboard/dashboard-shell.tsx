@@ -126,7 +126,7 @@ function ShellInner({ children }: { children: ReactNode }) {
 
   if (isPending || (session?.user && loadingMe)) {
     return (
-      <div className="mx-auto w-full max-w-6xl px-5 py-16">
+      <div className="mx-auto w-full max-w-6xl px-5 pb-16 pt-28 md:pt-32">
         <div className="h-8 w-56 animate-pulse rounded bg-ink/10" />
         <div className="mt-8 grid gap-4 sm:grid-cols-3">
           {Array.from({ length: 3 }).map((_, i) => (
@@ -139,7 +139,7 @@ function ShellInner({ children }: { children: ReactNode }) {
 
   if (!session?.user) {
     return (
-      <div className="mx-auto w-full max-w-xl px-5 py-20 text-center">
+      <div className="mx-auto w-full max-w-xl px-5 pb-20 pt-32 text-center md:pt-36">
         <p className="text-[11px] font-semibold tracking-[0.3em] text-bronze uppercase">
           Nibash Estates Dashboard
         </p>
@@ -167,7 +167,7 @@ function ShellInner({ children }: { children: ReactNode }) {
 
   if (me && !allowed) {
     return (
-      <div className="mx-auto w-full max-w-xl px-5 py-20 text-center">
+      <div className="mx-auto w-full max-w-xl px-5 pb-20 pt-32 text-center md:pt-36">
         <p className="text-[11px] font-semibold tracking-[0.3em] text-bronze uppercase">
           Access restricted
         </p>
@@ -196,7 +196,7 @@ function ShellInner({ children }: { children: ReactNode }) {
   const links = SECTION_LINKS[section];
 
   return (
-    <div className="mx-auto flex w-full max-w-7xl flex-col gap-8 px-5 py-10 lg:flex-row">
+    <div className="mx-auto flex w-full max-w-7xl flex-col gap-8 px-5 pb-10 pt-24 md:pt-28 lg:flex-row">
       <aside className="w-full shrink-0 lg:w-72">
         <div className="rounded-3xl border border-ink/10 bg-white/70 p-5">
           <p className="text-[10px] font-semibold tracking-[0.28em] text-bronze uppercase">
@@ -311,7 +311,7 @@ export function DashboardShell({ children }: { children: ReactNode }) {
   return (
     <Suspense
       fallback={
-        <div className="mx-auto w-full max-w-6xl px-5 py-16">
+        <div className="mx-auto w-full max-w-6xl px-5 pb-16 pt-28 md:pt-32">
           <div className="h-8 w-56 animate-pulse rounded bg-ink/10" />
           <div className="mt-8 grid gap-4 sm:grid-cols-3">
             {Array.from({ length: 3 }).map((_, i) => (

@@ -1,6 +1,7 @@
 import { BedDouble, MapPin, Ruler } from "lucide-react";
 import Image from "next/image";
 import Link from "next/link";
+import { PropertyCardActions } from "@/components/properties/property-card-actions";
 import type { Property } from "@/lib/properties";
 
 export function PropertyCard({ property }: { property: Property }) {
@@ -8,12 +9,15 @@ export function PropertyCard({ property }: { property: Property }) {
   if (property.beds) meta.push(`${property.beds} bed${property.beds > 1 ? "s" : ""}`);
   if (property.sizeSqft) meta.push(`${property.sizeSqft.toLocaleString("en-US")} sq ft`);
 
+  const href = `/properties/${property.categorySlug}/${property.id}`;
   return (
-    <Link
-      href={`/properties/${property.categorySlug}/${property.id}`}
-      className="group block"
-      aria-label={`${property.name}, ${property.categoryLabel}, ${property.area}, ${property.city}`}
-    >
+    <article className="group relative block">
+      <PropertyCardActions property={property} />
+      <Link
+        href={href}
+        className="block"
+        aria-label={`${property.name}, ${property.categoryLabel}, ${property.area}, ${property.city}`}
+      >
       <div className="relative aspect-[4/3] overflow-hidden bg-secondary">
         {property.image ? (
           <Image
@@ -60,6 +64,7 @@ export function PropertyCard({ property }: { property: Property }) {
           </p>
         ) : null}
       </div>
-    </Link>
+      </Link>
+    </article>
   );
 }

@@ -5,6 +5,7 @@ import { Preloader } from "@/components/home/preloader";
 import { FloatingActions } from "@/components/home/floating-actions";
 import { Footer } from "@/components/layout/footer";
 import { HeaderWithPathname } from "@/components/layout/header";
+import { AssistantWidget } from "@/components/assistant/assistant-widget";
 import { Logo } from "@/components/brand/logo";
 import { SmoothScroll } from "@/components/motion/smooth-scroll";
 import { Providers } from "@/components/providers/providers";
@@ -78,6 +79,7 @@ export default function RootLayout({ children }: { children: ReactNode }) {
             <main>{children}</main>
             <Footer />
             <FloatingActions />
+            <AssistantWidget />
           </Providers>
         </SmoothScroll>
       </body>

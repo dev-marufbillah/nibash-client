@@ -8,6 +8,7 @@ import { useCallback, useEffect, useState, type FormEvent } from "react";
 import { Logo, LogoMark } from "@/components/brand/logo";
 import { getSocialLinks } from "@/components/brand/social-icons";
 import { NewsletterForm } from "@/components/layout/newsletter-form";
+import { ThemeToggle } from "@/components/layout/theme-toggle";
 import { brandConfig, type BrandConfig } from "@/config/brand";
 import { fadeUp, overlayPanel, staggerContainer } from "@/lib/motion-presets";
 import { cn } from "@/lib/utils";
@@ -96,7 +97,7 @@ export function Header({ brand = brandConfig, pathname = "/" }: HeaderProps) {
             "border-b border-ink/10 bg-paper/90 text-ink shadow-[0_12px_40px_rgba(16,22,19,0.08)] backdrop-blur-xl dark:border-paper/10 dark:bg-background/90",
         )}
       >
-        <div className="relative mx-auto flex h-16 max-w-[1680px] items-center justify-between px-5 sm:px-8 md:h-20 lg:px-12">
+        <div className="mx-auto grid h-16 max-w-[1680px] grid-cols-[1fr_auto_1fr] items-center px-5 sm:px-8 md:h-20 lg:px-12">
           <button
             type="button"
             onClick={() => setMenuOpen(true)}
@@ -111,12 +112,12 @@ export function Header({ brand = brandConfig, pathname = "/" }: HeaderProps) {
           <Link
             href="/"
             aria-label={`${brand.name} home`}
-            className="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2"
+            className="justify-self-center whitespace-nowrap"
           >
             <Logo tone={logoTone} brand={brand} markClassName="h-8 w-8 md:h-9 md:w-9" />
           </Link>
 
-          <div className="ml-auto flex items-center gap-2 sm:gap-4">
+          <div className="flex items-center justify-self-end gap-2 sm:gap-4">
             <a
               href={brand.phoneHref}
               className="hidden items-center gap-2 text-xs font-semibold tracking-wide transition-colors hover:text-bronze 2xl:inline-flex"
@@ -136,6 +137,7 @@ export function Header({ brand = brandConfig, pathname = "/" }: HeaderProps) {
             >
               <MessageCircle className="h-[18px] w-[18px]" aria-hidden />
             </a>
+            <ThemeToggle />
             <button
               type="button"
               onClick={() => setSearchOpen(true)}
