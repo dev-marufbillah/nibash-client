@@ -64,7 +64,7 @@ export function Launches({ properties = homeProperties }: { properties?: HomePro
             type="button"
             onClick={() => scrollBy(-1)}
             aria-label="Show previous projects"
-            className="absolute left-3 top-1/3 z-10 hidden h-11 w-11 items-center justify-center rounded-full bg-ink/35 text-paper backdrop-blur transition-colors hover:bg-ink/65 sm:inline-flex lg:left-6"
+            className="absolute left-3 top-1/2 z-10 hidden h-11 w-11 -translate-y-1/2 items-center justify-center rounded-full bg-ink/35 text-paper backdrop-blur transition-colors hover:bg-ink/65 sm:inline-flex lg:left-6"
           >
             <ArrowLeft className="h-4 w-4" aria-hidden="true" />
           </button>
@@ -72,7 +72,7 @@ export function Launches({ properties = homeProperties }: { properties?: HomePro
             type="button"
             onClick={() => scrollBy(1)}
             aria-label="Show next projects"
-            className="absolute right-3 top-1/3 z-10 hidden h-11 w-11 items-center justify-center rounded-full bg-ink/35 text-paper backdrop-blur transition-colors hover:bg-ink/65 sm:inline-flex lg:right-6"
+            className="absolute right-3 top-1/2 z-10 hidden h-11 w-11 -translate-y-1/2 items-center justify-center rounded-full bg-ink/35 text-paper backdrop-blur transition-colors hover:bg-ink/65 sm:inline-flex lg:right-6"
           >
             <ArrowRight className="h-4 w-4" aria-hidden="true" />
           </button>

@@ -1,3 +1,4 @@
+import Link from "next/link";
 import { Suspense } from "react";
 import { Commitment } from "@/components/home/commitment";
 import { DesignShowcase } from "@/components/home/design-showcase";
@@ -88,9 +89,16 @@ function LaunchesUnavailable() {
         >
           Latest Launches
         </h2>
-        <p className="mt-5 text-sm text-ink/60" role="status">
-          Project listings are temporarily unavailable. Please try again shortly.
+        <p className="mx-auto mt-6 max-w-md text-sm leading-relaxed text-ink/60" role="status">
+          New projects are being prepared and will appear here soon. Meanwhile,
+          explore the current collection.
         </p>
+        <Link
+          href="/properties"
+          className="mt-9 inline-flex items-center border border-ink/30 px-7 py-3.5 text-[11px] font-semibold tracking-[0.28em] uppercase transition-colors hover:border-bronze hover:text-bronze"
+        >
+          Browse Properties
+        </Link>
       </div>
     </section>
   );
