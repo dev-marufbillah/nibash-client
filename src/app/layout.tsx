@@ -1,10 +1,11 @@
 import type { Metadata } from "next";
 import { Fraunces, Manrope } from "next/font/google";
-import type { ReactNode } from "react";
+import { Suspense, type ReactNode } from "react";
 import { Preloader } from "@/components/home/preloader";
 import { FloatingActions } from "@/components/home/floating-actions";
 import { Footer } from "@/components/layout/footer";
-import { Header } from "@/components/layout/header";
+import { HeaderWithPathname } from "@/components/layout/header";
+import { Logo } from "@/components/brand/logo";
 import { SmoothScroll } from "@/components/motion/smooth-scroll";
 import { Providers } from "@/components/providers/providers";
 import { brandConfig } from "@/config/brand";
@@ -60,7 +61,20 @@ export default function RootLayout({ children }: { children: ReactNode }) {
         <SmoothScroll>
           <Providers>
             <Preloader />
-            <Header />
+            <Suspense
+              fallback={
+                <div className="border-b border-ink/10 bg-background">
+                  <div className="mx-auto flex h-20 max-w-7xl items-center justify-between px-5">
+                    <Logo tone="dark" />
+                    <span className="text-[11px] font-semibold tracking-[0.25em] text-ink/50 uppercase">
+                      Nibash Estates
+                    </span>
+                  </div>
+                </div>
+              }
+            >
+              <HeaderWithPathname />
+            </Suspense>
             <main>{children}</main>
             <Footer />
             <FloatingActions />

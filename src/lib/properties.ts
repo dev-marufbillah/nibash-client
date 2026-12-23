@@ -28,6 +28,8 @@ export interface Property {
   lat: number | null;
   lng: number | null;
   featured: boolean;
+  reservationAmountBDT: number;
+  managerId: string;
 }
 
 export interface PropertyListResult {
@@ -99,6 +101,8 @@ function normalizeProperty(raw: unknown): Property | null {
     lat: asNumberOrNull(record.lat),
     lng: asNumberOrNull(record.lng),
     featured: record.featured === true,
+    reservationAmountBDT: asNumberOrNull(record.reservationAmountBDT) ?? 0,
+    managerId: asString(record.managerId),
   };
 }
 

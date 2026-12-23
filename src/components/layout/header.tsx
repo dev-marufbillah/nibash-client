@@ -14,6 +14,7 @@ import { cn } from "@/lib/utils";
 
 interface HeaderProps {
   brand?: BrandConfig;
+  pathname?: string;
 }
 
 function lockScroll(locked: boolean) {
@@ -27,8 +28,7 @@ function lockScroll(locked: boolean) {
   }
 }
 
-export function Header({ brand = brandConfig }: HeaderProps) {
-  const pathname = usePathname() ?? "/";
+export function Header({ brand = brandConfig, pathname = "/" }: HeaderProps) {
   const router = useRouter();
   const [menuOpen, setMenuOpen] = useState(false);
   const [searchOpen, setSearchOpen] = useState(false);
@@ -429,4 +429,11 @@ export function Header({ brand = brandConfig }: HeaderProps) {
       </AnimatePresence>
     </>
   );
+}
+
+/** Reads the current pathname and passes it down (kept in its own component
+ * so Cache Components prerendering can stream it behind Suspense). */
+export function HeaderWithPathname({ brand = brandConfig }: HeaderProps) {
+  const pathname = usePathname() ?? "/";
+  return <Header brand={brand} pathname={pathname} />;
 }

@@ -3,7 +3,7 @@
 import { ReactLenis, useLenis, type LenisRef } from "lenis/react";
 import "lenis/dist/lenis.css";
 import { usePathname } from "next/navigation";
-import { useEffect, useRef, type ReactNode } from "react";
+import { Suspense, useEffect, useRef, type ReactNode } from "react";
 import { useReducedMotion } from "motion/react";
 
 interface LenisHandle {
@@ -47,7 +47,9 @@ export function SmoothScroll({ children }: { children: ReactNode }) {
       ref={lenisRef}
       options={{ lerp: 0.09, smoothWheel: !reduce, syncTouch: false }}
     >
-      <RouteScroller />
+      <Suspense fallback={null}>
+        <RouteScroller />
+      </Suspense>
       {children}
     </ReactLenis>
   );
