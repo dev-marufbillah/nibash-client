@@ -30,6 +30,9 @@ export interface Property {
   featured: boolean;
   reservationAmountBDT: number;
   managerId: string;
+  published: boolean;
+  createdAt: string | null;
+  updatedAt: string | null;
 }
 
 export interface PropertyListResult {
@@ -68,6 +71,11 @@ function asNumberOrNull(value: unknown): number | null {
   return typeof value === "number" && Number.isFinite(value) ? value : null;
 }
 
+function asIsoDate(value: unknown): string | null {
+  if (value instanceof Date) return value.toISOString();
+  return typeof value === "string" ? value : null;
+}
+
 function asStringArray(value: unknown): string[] {
   if (!Array.isArray(value)) return [];
   return value.filter((item): item is string => typeof item === "string" && item.length > 0);
@@ -103,6 +111,9 @@ function normalizeProperty(raw: unknown): Property | null {
     featured: record.featured === true,
     reservationAmountBDT: asNumberOrNull(record.reservationAmountBDT) ?? 0,
     managerId: asString(record.managerId),
+    published: record.published !== false,
+    createdAt: asIsoDate(record.createdAt),
+    updatedAt: asIsoDate(record.updatedAt),
   };
 }
 

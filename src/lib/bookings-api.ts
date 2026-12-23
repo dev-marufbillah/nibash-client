@@ -296,3 +296,108 @@ export async function getAnalytics(): Promise<Analytics | null> {
   const result = await adminFetch<Analytics>("/admin/analytics");
   return result.ok ? result.data : null;
 }
+
+/* ---------------- Manager property CRUD (/api/manager/properties) ---------------- */
+
+export interface ManagerPropertyInput {
+  slug: string;
+  name: string;
+  categorySlug: string;
+  categoryLabel: string;
+  area: string;
+  city: string;
+  address?: string;
+  status: string;
+  description?: string;
+  amenities?: string[];
+  images?: string[];
+  beds?: number | null;
+  baths?: number | null;
+  sizeSqft?: number | null;
+  priceText?: string;
+  lat?: number | null;
+  lng?: number | null;
+  reservationAmountBDT?: number;
+  featured?: boolean;
+  published?: boolean;
+}
+
+export interface ManagerPropertyListResult {
+  properties: import("@/lib/properties").Property[];
+  page: number;
+  limit: number;
+  total: number;
+  totalPages: number;
+}
+
+export async function listManagerProperties(params: {
+  search?: string;
+  category?: string;
+  status?: string;
+  published?: string;
+  page?: number;
+  limit?: number;
+} = {}): Promise<ManagerPropertyListResult | null> {
+  const result = await adminFetch<ManagerPropertyListResult>(
+    `/manager/properties${toQuery(params)}`,
+  );
+  return result.ok ? result.data : null;
+}
+
+export async function getManagerProperty(
+  id: string,
+): Promise<import("@/lib/properties").Property | null> {
+  const result = await adminFetch<{ property: import("@/lib/properties").Property }>(
+    `/manager/properties/${id}`,
+  );
+  return result.ok ? (result.data?.property ?? null) : null;
+}
+
+export async function createManagerProperty(
+  input: ManagerPropertyInput,
+): Promise<{ ok: boolean; status: number; error?: string; issues?: string[] }> {
+  const result = await adminFetch<{ error?: string; issues?: string[] }>(
+    "/manager/properties",
+    { method: "POST", body: JSON.stringify(input) },
+  );
+  return {
+    ok: result.ok,
+    status: result.status,
+    error: result.data?.error,
+    issues: result.data?.issues,
+  };
+}
+
+export async function updateManagerProperty(
+  id: string,
+  input: Partial<ManagerPropertyInput>,
+): Promise<{ ok: boolean; status: number; error?: string; issues?: string[] }> {
+  const result = await adminFetch<{ error?: string; issues?: string[] }>(
+    `/manager/properties/${id}`,
+    { method: "PATCH", body: JSON.stringify(input) },
+  );
+  return {
+    ok: result.ok,
+    status: result.status,
+    error: result.data?.error,
+    issues: result.data?.issues,
+  };
+}
+
+export async function deleteManagerProperty(id: string): Promise<boolean> {
+  const result = await adminFetch(`/manager/properties/${id}`, { method: "DELETE" });
+  return result.ok;
+}
+
+export interface CategoryInfo {
+  id: string;
+  slug: string;
+  label: string;
+  description: string;
+  propertyCount: number;
+}
+
+export async function listCategories(): Promise<CategoryInfo[]> {
+  const result = await adminFetch<{ categories: CategoryInfo[] }>("/categories");
+  return result.ok ? (result.data?.categories ?? []) : [];
+}
