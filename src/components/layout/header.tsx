@@ -1,11 +1,11 @@
 "use client";
 
 import { AnimatePresence, motion } from "motion/react";
-import { ArrowRight, ArrowUpRight, ChevronDown, LayoutDashboard, LogOut, Menu, MessageCircle, Phone, Search, UserRound, X } from "lucide-react";
+import { ArrowRight, ChevronDown, LayoutDashboard, LogOut, Menu, MessageCircle, Phone, Search, UserRound, X } from "lucide-react";
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
 import { useCallback, useEffect, useState, type FormEvent } from "react";
-import { Logo, LogoMark } from "@/components/brand/logo";
+import { Logo } from "@/components/brand/logo";
 import { getSocialLinks } from "@/components/brand/social-icons";
 import { NewsletterForm } from "@/components/layout/newsletter-form";
 import { ThemeToggle } from "@/components/layout/theme-toggle";
@@ -13,6 +13,7 @@ import { fetchMe } from "@/lib/admin-api";
 import { signOut, useSession } from "@/lib/auth-client";
 import { brandConfig, type BrandConfig } from "@/config/brand";
 import { fadeUp, overlayPanel, staggerContainer } from "@/lib/motion-presets";
+import { heroPoster } from "@/config/home-content";
 import { cn } from "@/lib/utils";
 
 interface HeaderProps {
@@ -36,6 +37,7 @@ export function Header({ brand = brandConfig, pathname = "/" }: HeaderProps) {
   const [menuOpen, setMenuOpen] = useState(false);
   const [searchOpen, setSearchOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
+  const [hidden, setHidden] = useState(false);
   const { data: session } = useSession();
   const [accountOpen, setAccountOpen] = useState(false);
   const [accountRole, setAccountRole] = useState("customer");
@@ -71,11 +73,20 @@ export function Header({ brand = brandConfig, pathname = "/" }: HeaderProps) {
   const logoTone = lightTop ? "light" : "dark";
 
   useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 24);
+    let lastY = window.scrollY;
+    const onScroll = () => {
+      const y = window.scrollY;
+      setScrolled(y > 24);
+      if (!menuOpen && !searchOpen) {
+        if (y > 160 && y > lastY + 6) setHidden(true);
+        else if (y < lastY - 4 || y <= 160) setHidden(false);
+      }
+      lastY = y;
+    };
     onScroll();
     window.addEventListener("scroll", onScroll, { passive: true });
     return () => window.removeEventListener("scroll", onScroll);
-  }, []);
+  }, [menuOpen, searchOpen]);
 
   useEffect(() => {
     lockScroll(menuOpen || searchOpen);
@@ -122,7 +133,8 @@ export function Header({ brand = brandConfig, pathname = "/" }: HeaderProps) {
     <>
       <header
         className={cn(
-          "fixed inset-x-0 top-0 z-50 transition-all duration-500",
+          "fixed inset-x-0 top-0 z-50 transition-[transform,background-color,border-color,box-shadow] duration-200 ease-[cubic-bezier(0.2,0.9,0.2,1)] will-change-transform",
+          hidden && !menuOpen && !searchOpen && "-translate-y-full",
           lightTop ? "text-paper" : "text-ink",
           scrolled &&
             "border-b border-ink/10 bg-paper/90 text-ink shadow-[0_12px_40px_rgba(16,22,19,0.08)] backdrop-blur-xl dark:border-paper/10 dark:bg-background/90",
@@ -131,7 +143,8 @@ export function Header({ brand = brandConfig, pathname = "/" }: HeaderProps) {
         <div className="mx-auto grid h-16 max-w-[1680px] grid-cols-[1fr_auto_1fr] items-center px-5 sm:px-8 md:h-20 lg:px-12">
           <button
             type="button"
-            onClick={() => setMenuOpen(true)}
+            onClick={() => { setHidden(false); setMenuOpen(true); }}
+            aria-label="Menu"
             aria-expanded={menuOpen}
             aria-controls="site-menu-overlay"
             className="group inline-flex items-center gap-3 text-[11px] font-semibold tracking-[0.3em] uppercase transition-colors hover:text-bronze"
@@ -171,7 +184,7 @@ export function Header({ brand = brandConfig, pathname = "/" }: HeaderProps) {
             <ThemeToggle />
             <button
               type="button"
-              onClick={() => setSearchOpen(true)}
+              onClick={() => { setHidden(false); setSearchOpen(true); }}
               aria-expanded={searchOpen}
               className="inline-flex items-center gap-2 text-[11px] font-semibold tracking-[0.3em] uppercase transition-colors hover:text-bronze"
             >
@@ -300,9 +313,6 @@ export function Header({ brand = brandConfig, pathname = "/" }: HeaderProps) {
             aria-modal="true"
             aria-label={`${brand.name} menu`}
           >
-            <div className="pointer-events-none absolute inset-0 opacity-[0.07]">
-              <LogoMark tone="light" className="absolute -right-24 top-1/4 h-[560px] w-[560px]" />
-            </div>
             <div className="relative mx-auto flex min-h-full max-w-[1680px] flex-col px-5 sm:px-8 lg:px-12">
               <div className="flex h-16 items-center justify-between md:h-20">
                 <Logo tone="light" brand={brand} />
@@ -322,68 +332,75 @@ export function Header({ brand = brandConfig, pathname = "/" }: HeaderProps) {
                 animate="visible"
                 className="grid flex-1 gap-12 py-10 lg:grid-cols-12 lg:py-16"
               >
-                <div className="grid gap-12 sm:grid-cols-3 lg:col-span-7">
-                  {menuGroups.map((group) => (
-                    <motion.nav
-                      key={group.title}
-                      variants={fadeUp}
-                      aria-label={group.title}
-                    >
-                      <p className="mb-6 text-[11px] font-semibold tracking-[0.34em] text-bronze uppercase">
-                        {group.title}
-                      </p>
-                      <ul className="space-y-4">
-                        {group.links.map((link) => (
-                          <motion.li key={`${group.title}-${link.href}-${link.label}`} variants={fadeUp}>
-                            <Link
-                              href={link.href}
-                              onClick={() => setMenuOpen(false)}
-                              className="group inline-flex items-baseline gap-2 font-display text-2xl font-light leading-tight transition-colors hover:text-bronze lg:text-[28px]"
-                            >
-                              <span className="transition-transform duration-300 group-hover:translate-x-1">
+                <div className="flex flex-col justify-center lg:col-span-7">
+                  <motion.nav variants={fadeUp} aria-label="Primary">
+                    <ul className="space-y-1">
+                      {menuGroups[0].links.map((link) => (
+                        <motion.li key={`${link.href}-${link.label}`} variants={fadeUp}>
+                          <Link
+                            href={link.href}
+                            onClick={() => setMenuOpen(false)}
+                            className="block py-1 font-sans text-5xl font-light leading-[1.08] tracking-tight transition-all duration-300 hover:translate-x-2 hover:text-bronze sm:text-6xl lg:text-7xl"
+                          >
+                            {link.label}
+                          </Link>
+                        </motion.li>
+                      ))}
+                    </ul>
+                  </motion.nav>
+                  <motion.div
+                    variants={fadeUp}
+                    className="mt-10 grid max-w-xl grid-cols-2 gap-10 border-t border-paper/15 pt-8"
+                  >
+                    {menuGroups.slice(1).map((group) => (
+                      <nav key={group.title} aria-label={group.title}>
+                        <p className="mb-4 text-[11px] font-semibold tracking-[0.34em] text-bronze uppercase">
+                          {group.title}
+                        </p>
+                        <ul className="space-y-2.5">
+                          {group.links.map((link) => (
+                            <li key={`${group.title}-${link.href}-${link.label}`}>
+                              <Link
+                                href={link.href}
+                                onClick={() => setMenuOpen(false)}
+                                className="text-base text-paper/70 transition-colors hover:text-bronze"
+                              >
                                 {link.label}
-                              </span>
-                              <ArrowUpRight
-                                className="h-4 w-4 shrink-0 translate-y-0.5 opacity-0 transition-all duration-300 group-hover:translate-x-0.5 group-hover:opacity-100"
-                                aria-hidden
-                              />
-                            </Link>
-                          </motion.li>
-                        ))}
-                      </ul>
-                    </motion.nav>
-                  ))}
+                              </Link>
+                            </li>
+                          ))}
+                        </ul>
+                      </nav>
+                    ))}
+                  </motion.div>
                 </div>
 
                 <motion.aside variants={fadeUp} className="lg:col-span-5">
                   <Link
                     href={brand.hero.featuredHref}
                     onClick={() => setMenuOpen(false)}
-                    className="group relative block min-h-[320px] overflow-hidden border border-paper/15 bg-pine p-8 lg:min-h-[420px]"
+                    className="group relative block min-h-[320px] overflow-hidden bg-pine lg:h-full lg:min-h-[480px]"
+                    aria-label={`${brand.hero.featuredLabel}: ${brand.hero.headline}`}
                   >
-                    <div
-                      className="absolute inset-0 opacity-60"
-                      style={{
-                        backgroundImage:
-                          "radial-gradient(circle at 25% 20%, rgba(176,141,87,0.45), transparent 42%), linear-gradient(160deg, #1d3d31 0%, #101613 70%)",
-                      }}
+                    {/* eslint-disable-next-line @next/next/no-img-element */}
+                    <img
+                      src={heroPoster}
+                      alt=""
+                      className="absolute inset-0 h-full w-full object-cover transition-transform duration-700 ease-out group-hover:scale-[1.05]"
                     />
-                    <LogoMark
-                      tone="light"
-                      className="absolute -bottom-10 -right-8 h-64 w-64 opacity-25 transition-transform duration-700 group-hover:scale-105"
-                    />
-                    <div className="relative flex h-full flex-col justify-end">
-                      <p className="mb-3 text-[11px] font-semibold tracking-[0.34em] text-bronze uppercase">
+                    <span className="absolute inset-0 bg-gradient-to-t from-ink/85 via-ink/25 to-transparent" aria-hidden="true" />
+                    <span className="relative flex min-h-[320px] flex-col justify-end p-8 lg:min-h-[480px]">
+                      <span className="mb-3 block text-[11px] font-semibold tracking-[0.34em] text-bronze uppercase">
                         Featured
-                      </p>
-                      <p className="max-w-sm font-display text-3xl font-light leading-snug lg:text-4xl">
+                      </span>
+                      <span className="block max-w-sm font-display text-3xl font-light leading-snug lg:text-4xl">
                         {brand.hero.headline}
-                      </p>
+                      </span>
                       <span className="mt-6 inline-flex items-center gap-2 text-[11px] font-semibold tracking-[0.28em] uppercase">
                         {brand.hero.featuredLabel}
-                        <ArrowRight className="h-4 w-4 transition-transform duration-300 group-hover:translate-x-1" aria-hidden />
+                        <ArrowRight className="h-4 w-4 transition-transform duration-300 group-hover:translate-x-1" aria-hidden="true" />
                       </span>
-                    </div>
+                    </span>
                   </Link>
                 </motion.aside>
               </motion.div>

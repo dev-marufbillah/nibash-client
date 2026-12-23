@@ -68,6 +68,13 @@
   --color-pine: var(--pine);
   --font-display: var(--font-fraunces);
   --font-sans: var(--font-manrope);
+  --text-hero: clamp(2.75rem, 6.5vw, 6rem);
+  --text-hero--line-height: 1.04;
+  --text-display: clamp(2.1rem, 4.5vw, 3.9rem);
+  --text-display--line-height: 1.12;
+  --ease-snappy: cubic-bezier(0.2, 0.9, 0.2, 1);
+  --tracking-eyebrow: 0.34em;
+  --tracking-wide-label: 0.28em;
 }
 
 @layer base {

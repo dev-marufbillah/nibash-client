@@ -38,8 +38,8 @@ export function NewsletterForm({
       <button
         type="submit"
         className={cn(
-          "group inline-flex shrink-0 items-center gap-2 px-2 text-[11px] font-semibold tracking-[0.28em] text-paper uppercase transition-colors hover:text-bronze",
-          !compact && "sm:px-4",
+          "group inline-flex shrink-0 items-center gap-2 bg-paper py-3 text-[11px] font-semibold tracking-[0.28em] text-ink uppercase transition-colors hover:bg-bronze hover:text-ink",
+          compact ? "px-4" : "px-5",
         )}
       >
         Subscribe

@@ -99,6 +99,14 @@ export function Preloader() {
           >
             {brandConfig.descriptor}
           </motion.p>
+          <motion.p
+            initial={{ opacity: 0, y: 28 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.7, delay: 0.55, ease: "easeOut" }}
+            className="absolute bottom-8 left-8 font-display text-4xl font-light uppercase leading-none tracking-[0.08em] sm:left-12 sm:text-6xl"
+          >
+            {brandConfig.name}
+          </motion.p>
         </motion.div>
       ) : null}
     </AnimatePresence>
