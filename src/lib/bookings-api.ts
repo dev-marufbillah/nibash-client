@@ -401,3 +401,125 @@ export async function listCategories(): Promise<CategoryInfo[]> {
   const result = await adminFetch<{ categories: CategoryInfo[] }>("/categories");
   return result.ok ? (result.data?.categories ?? []) : [];
 }
+
+/* ---------------- Admin helpers (categories, users, audit, properties) ---------------- */
+
+export interface AdminCategory extends CategoryInfo {}
+
+export async function adminListCategories(): Promise<AdminCategory[]> {
+  const result = await adminFetch<{ categories: AdminCategory[] }>("/admin/categories");
+  return result.ok ? (result.data?.categories ?? []) : [];
+}
+
+export async function adminCreateCategory(input: {
+  slug: string;
+  label: string;
+  description?: string;
+}): Promise<{ ok: boolean; status: number; error?: string }> {
+  const result = await adminFetch<{ error?: string }>("/admin/categories", {
+    method: "POST",
+    body: JSON.stringify(input),
+  });
+  return { ok: result.ok, status: result.status, error: result.data?.error };
+}
+
+export async function adminUpdateCategory(
+  id: string,
+  input: { slug?: string; label?: string; description?: string },
+): Promise<{ ok: boolean; status: number; error?: string }> {
+  const result = await adminFetch<{ error?: string }>(`/admin/categories/${id}`, {
+    method: "PATCH",
+    body: JSON.stringify(input),
+  });
+  return { ok: result.ok, status: result.status, error: result.data?.error };
+}
+
+export async function adminDeleteCategory(
+  id: string,
+): Promise<{ ok: boolean; status: number; error?: string }> {
+  const result = await adminFetch<{ error?: string }>(`/admin/categories/${id}`, {
+    method: "DELETE",
+  });
+  return { ok: result.ok, status: result.status, error: result.data?.error };
+}
+
+export interface AdminUser {
+  id: string;
+  name: string;
+  email: string;
+  role: string;
+  status: string;
+  emailVerified?: boolean;
+  createdAt?: string | null;
+}
+
+export async function adminListUsers(search = ""): Promise<AdminUser[]> {
+  const result = await adminFetch<{ users: AdminUser[] }>(
+    `/admin/users${toQuery({ search: search || undefined, limit: 100 })}`,
+  );
+  return result.ok ? (result.data?.users ?? []) : [];
+}
+
+export async function adminUpdateUser(
+  id: string,
+  input: { role?: string; status?: string },
+): Promise<{ ok: boolean; status: number; error?: string }> {
+  const result = await adminFetch<{ error?: string }>(`/admin/users/${id}`, {
+    method: "PATCH",
+    body: JSON.stringify(input),
+  });
+  return { ok: result.ok, status: result.status, error: result.data?.error };
+}
+
+export async function adminCreateManager(input: {
+  name: string;
+  email: string;
+  password: string;
+}): Promise<{ ok: boolean; status: number; error?: string }> {
+  const result = await adminFetch<{ error?: string }>("/admin/managers", {
+    method: "POST",
+    body: JSON.stringify(input),
+  });
+  return { ok: result.ok, status: result.status, error: result.data?.error };
+}
+
+export interface AuditEntry {
+  id: string;
+  actorEmail: string;
+  action: string;
+  targetType: string;
+  targetId: string;
+  createdAt: string | null;
+}
+
+export async function adminListAuditLog(): Promise<AuditEntry[]> {
+  const result = await adminFetch<{ entries: AuditEntry[] }>("/admin/audit-log");
+  return result.ok ? (result.data?.entries ?? []) : [];
+}
+
+export interface AdminPropertyListResult {
+  properties: import("@/lib/properties").Property[];
+  page: number;
+  limit: number;
+  total: number;
+  totalPages: number;
+}
+
+export async function adminListProperties(params: {
+  search?: string;
+  category?: string;
+  status?: string;
+  published?: string;
+  page?: number;
+  limit?: number;
+} = {}): Promise<AdminPropertyListResult | null> {
+  const result = await adminFetch<AdminPropertyListResult>(
+    `/admin/properties${toQuery(params)}`,
+  );
+  return result.ok ? result.data : null;
+}
+
+export async function adminDeleteProperty(id: string): Promise<boolean> {
+  const result = await adminFetch(`/admin/properties/${id}`, { method: "DELETE" });
+  return result.ok;
+}

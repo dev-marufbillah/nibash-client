@@ -4,6 +4,7 @@ import Link from "next/link";
 import { useEffect, useState } from "react";
 import { adminFetch } from "@/lib/admin-api";
 import { formatBDT, getAnalytics, type Analytics } from "@/lib/bookings-api";
+import { AdminCharts } from "@/components/dashboard/admin-charts";
 
 interface AdminStats {
   users?: { total: number; customers: number; suspended: number };
@@ -85,6 +86,47 @@ export default function AdminOverviewPage() {
               </div>
             ))}
           </div>
+
+          <h2 className="font-display mt-12 text-2xl text-ink">Platform analytics</h2>
+          <p className="mt-2 max-w-xl text-sm text-ink/60">
+            Live aggregations from bookings and payments — revenue, status mix, popular
+            properties and manager activity.
+          </p>
+          <div className="mt-6">
+            {analytics ? (
+              <AdminCharts analytics={analytics} />
+            ) : (
+              <p className="rounded-3xl border border-dashed border-ink/20 bg-white/60 px-6 py-10 text-center text-sm text-ink/60">
+                Analytics are unavailable right now. Please refresh the page.
+              </p>
+            )}
+          </div>
+
+          {analytics && analytics.awaitingPayment.bookings.length > 0 ? (
+            <section className="mt-6 rounded-3xl border border-amber-200 bg-amber-50 p-5 sm:p-6">
+              <h3 className="font-display text-xl text-ink">Completed visits awaiting payment</h3>
+              <p className="mt-1 text-sm text-ink/60">
+                These customers finished their visits but have not paid the reservation amount
+                yet — {analytics.awaitingPayment.count} booking(s) totalling{" "}
+                {formatBDT(analytics.awaitingPayment.totalBDT)}.
+              </p>
+              <ul className="mt-4 space-y-2.5">
+                {analytics.awaitingPayment.bookings.slice(0, 5).map((booking) => (
+                  <li key={booking.id} className="flex flex-wrap items-center justify-between gap-2 rounded-2xl bg-white/70 px-4 py-3 text-sm">
+                    <Link
+                      href={`/dashboard/admin/bookings/${booking.id}`}
+                      className="font-semibold text-ink underline-offset-4 hover:underline"
+                    >
+                      {booking.propertyName}
+                    </Link>
+                    <span className="text-ink/60">
+                      {booking.customerName} · {formatBDT(booking.reservationAmountBDT)}
+                    </span>
+                  </li>
+                ))}
+              </ul>
+            </section>
+          ) : null}
 
           <h2 className="font-display mt-12 text-2xl text-ink">Manage</h2>
           <div className="mt-5 grid gap-4 sm:grid-cols-2">
