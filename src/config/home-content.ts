@@ -129,6 +129,22 @@ export const designSlides: DesignSlide[] = [
   },
 ];
 
+export interface HeroJourneySlide {
+  label: string;
+  image: string;
+}
+
+/**
+ * Interior scenes for the hero "step inside" scroll journey (exterior
+ * poster -> gate -> these rooms -> pull back). Free Unsplash photography,
+ * credited in the client README like the other samples.
+ */
+export const heroJourneySlides: HeroJourneySlide[] = [
+  { label: "Living spaces", image: u("photo-1600607687939-ce8a6c25118c", 2000) },
+  { label: "Arrival lobby", image: u("photo-1564501049412-61c2a3083791", 2000) },
+  { label: "Terrace & light", image: u("photo-1600585154340-be6161a56a0c", 2000) },
+];
+
 export interface MapPoint {
   name: string;
   area: string;

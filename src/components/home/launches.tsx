@@ -6,7 +6,6 @@ import Image from "next/image";
 import Link from "next/link";
 import { useCallback, useRef, useState } from "react";
 import { homeProperties, type HomeProperty } from "@/config/home-content";
-import { EASE_OUT_EXPO } from "@/lib/motion-presets";
 import { Reveal } from "@/components/motion/reveal";
 
 export function Launches({ properties = homeProperties }: { properties?: HomeProperty[] }) {
@@ -87,10 +86,31 @@ export function Launches({ properties = homeProperties }: { properties?: HomePro
           {properties.map((property, index) => (
             <motion.article
               key={property.id}
-              initial={reduce ? false : { opacity: 0, y: 32 }}
-              whileInView={{ opacity: 1, y: 0 }}
+              initial={
+                reduce
+                  ? false
+                  : {
+                      opacity: 0,
+                      x: index % 2 === 0 ? -84 : 84,
+                      y: 56,
+                      rotateX: 16,
+                      transformPerspective: 1000,
+                    }
+              }
+              whileInView={{ opacity: 1, x: 0, y: 0, rotateX: 0 }}
               viewport={{ once: true, amount: 0.25 }}
-              transition={{ duration: 0.7, ease: EASE_OUT_EXPO, delay: (index % 3) * 0.08 }}
+              transition={
+                reduce
+                  ? { duration: 0 }
+                  : {
+                      type: "spring",
+                      stiffness: 110,
+                      damping: 19,
+                      mass: 0.7,
+                      delay: (index % 3) * 0.07,
+                    }
+              }
+              style={{ transformOrigin: "50% 100%" }}
               className="w-[80%] shrink-0 snap-start sm:w-[400px] lg:w-[440px]"
             >
               <Link
