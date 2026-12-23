@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
+import { connection } from "next/server";
 import { notFound } from "next/navigation";
 import {
   ArrowLeft,
@@ -26,7 +27,16 @@ export const instant = false;
 export async function generateMetadata({ params }: { params: Params }): Promise<Metadata> {
   const { category, id } = await params;
   const property = await getProperty(category, id);
-  if (!property) notFound();
+  // NOTE: no notFound() here — with Cache Components streaming the response
+  // status is already sent by metadata time. The page body below calls
+  // notFound() on this blocking (instant=false) route, which sets a real
+  // HTTP 404.
+  if (!property) {
+    return {
+      title: "Property not found",
+      description: "This property could not be found on Nibash Estates.",
+    };
+  }
   return {
     title: property.name,
     description:
@@ -50,6 +60,7 @@ function specRows(property: Property): Array<[string, string]> {
 }
 
 export default async function PropertyDetailPage({ params }: { params: Params }) {
+  await connection();
   const { category, id } = await params;
   const property = await getProperty(category, id);
   if (!property) notFound();
