@@ -36,9 +36,11 @@ export function Hero({
     target: sectionRef,
     offset: ["start start", "end end"],
   });
-  const mediaScale = useTransform(scrollYProgress, [0, 1], [1.06, 1.22]);
-  const mediaY = useTransform(scrollYProgress, [0, 1], ["0%", "8%"]);
-  const shadeOpacity = useTransform(scrollYProgress, [0, 1], [0.5, 0.08]);
+  const mediaScale = useTransform(scrollYProgress, [0, 0.7], [1.18, 1.08]);
+  const mediaY = useTransform(scrollYProgress, [0, 0.7], ["14%", "0%"]);
+  const shadeOpacity = useTransform(scrollYProgress, [0, 0.7], [0.92, 0.08]);
+  const contentOpacity = useTransform(scrollYProgress, [0.1, 0.45], [0, 1]);
+  const contentY = useTransform(scrollYProgress, [0.1, 0.45], [44, 0]);
 
   useMotionValueEvent(scrollYProgress, "change", (value) => {
     const video = videoRef.current;
@@ -96,7 +98,10 @@ export function Hero({
         <div className="absolute inset-0 bg-gradient-to-t from-ink via-ink/55 to-ink/45" aria-hidden="true" />
         <div className="absolute inset-0 bg-gradient-to-r from-ink/70 via-transparent to-transparent" aria-hidden="true" />
 
-        <div className="relative mx-auto w-full max-w-[1680px] px-5 pb-14 pt-44 sm:px-8 md:pb-20 lg:px-12">
+        <motion.div
+          className="relative mx-auto w-full max-w-[1680px] px-5 pb-14 pt-44 sm:px-8 md:pb-20 lg:px-12"
+          style={scrub ? { opacity: contentOpacity, y: contentY } : undefined}
+        >
           <Reveal>
             <p className="flex items-center gap-4 text-[11px] font-semibold tracking-[0.34em] text-bronze uppercase">
               <span className="h-px w-12 bg-bronze" aria-hidden="true" />
@@ -133,7 +138,7 @@ export function Hero({
             </div>
           </Reveal>
 
-        </div>
+        </motion.div>
       </div>
     </section>
   );
