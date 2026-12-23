@@ -106,7 +106,7 @@ export function HowItWorks() {
             {steps.map((step, index) => (
               <div
                 key={step.title}
-                className="absolute inset-0 transition-opacity duration-700 ease-out"
+                className="absolute inset-0 transition-opacity duration-[900ms] ease-out"
                 style={{ opacity: active === index ? 1 : 0 }}
               >
                 <Image

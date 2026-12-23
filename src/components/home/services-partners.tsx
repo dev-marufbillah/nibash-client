@@ -75,7 +75,7 @@ export function ServicesPartners() {
             <Reveal key={tile.name} delay={(index % 3) * 0.08} className="bg-paper">
               <article className="group relative flex h-full min-h-52 flex-col items-center justify-center overflow-hidden bg-paper p-8 text-center">
                 <span
-                  className="pointer-events-none absolute inset-0 opacity-0 transition-opacity duration-500 group-hover:opacity-100"
+                  className="pointer-events-none absolute inset-0 opacity-0 transition-opacity duration-300 group-hover:opacity-100"
                   style={{ background: "radial-gradient(circle at 50% 55%, rgba(176,141,87,0.22), transparent 65%)" }}
                   aria-hidden="true"
                 />

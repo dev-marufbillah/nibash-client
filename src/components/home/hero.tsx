@@ -36,11 +36,11 @@ export function Hero({
     target: sectionRef,
     offset: ["start start", "end end"],
   });
-  const mediaScale = useTransform(scrollYProgress, [0, 0.7], [1.18, 1.08]);
-  const mediaY = useTransform(scrollYProgress, [0, 0.7], ["14%", "0%"]);
-  const shadeOpacity = useTransform(scrollYProgress, [0, 0.7], [0.92, 0.08]);
-  const contentOpacity = useTransform(scrollYProgress, [0.1, 0.45], [0, 1]);
-  const contentY = useTransform(scrollYProgress, [0.1, 0.45], [44, 0]);
+  const mediaScale = useTransform(scrollYProgress, [0, 0.8], [1.18, 1.08]);
+  const mediaY = useTransform(scrollYProgress, [0, 0.8], ["14%", "0%"]);
+  const shadeOpacity = useTransform(scrollYProgress, [0, 0.85], [0.92, 0.08]);
+  const contentOpacity = useTransform(scrollYProgress, [0.35, 0.62], [0, 1]);
+  const contentY = useTransform(scrollYProgress, [0.35, 0.62], [44, 0]);
 
   useMotionValueEvent(scrollYProgress, "change", (value) => {
     const video = videoRef.current;
@@ -58,7 +58,7 @@ export function Hero({
   return (
     <section
       ref={sectionRef}
-      className={scrub ? "relative h-[280svh] bg-ink" : "relative bg-ink"}
+      className={scrub ? "relative h-[340svh] bg-ink" : "relative bg-ink"}
       aria-label={`${brand.name} introduction`}
     >
       <div
