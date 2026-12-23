@@ -4,6 +4,7 @@ import { motion, useReducedMotion } from "motion/react";
 import { ArrowRight } from "lucide-react";
 import Link from "next/link";
 import { Reveal } from "@/components/motion/reveal";
+import { WordReveal } from "@/components/motion/word-reveal";
 import { commitment } from "@/config/home-content";
 
 function SketchLines() {
@@ -59,7 +60,7 @@ export function Commitment({
           </h2>
           <Reveal delay={0.25}>
             <p className="mt-7 max-w-2xl text-base leading-relaxed text-ink/70 md:text-lg">
-              {body}
+              <WordReveal text={body} />
             </p>
             <Link
               href={commitment.linkHref}

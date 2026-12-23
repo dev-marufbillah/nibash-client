@@ -1,7 +1,7 @@
 "use client";
 
 import { motion, useReducedMotion } from "motion/react";
-import { ArrowLeft, ArrowRight, ArrowUpRight, MapPin } from "lucide-react";
+import { ArrowLeft, ArrowRight, ArrowUpRight } from "lucide-react";
 import Image from "next/image";
 import Link from "next/link";
 import { useCallback, useRef, useState } from "react";
@@ -58,7 +58,7 @@ export function Launches({ properties = homeProperties }: { properties?: HomePro
                 type="button"
                 onClick={() => scrollBy(-1)}
                 aria-label="Show previous projects"
-                className="inline-flex h-11 w-11 items-center justify-center rounded-full border border-ink/20 transition-colors hover:border-bronze hover:text-bronze"
+                className="inline-flex h-11 w-11 items-center justify-center border border-ink/20 transition-colors hover:border-bronze hover:text-bronze"
               >
                 <ArrowLeft className="h-4 w-4" aria-hidden="true" />
               </button>
@@ -66,7 +66,7 @@ export function Launches({ properties = homeProperties }: { properties?: HomePro
                 type="button"
                 onClick={() => scrollBy(1)}
                 aria-label="Show next projects"
-                className="inline-flex h-11 w-11 items-center justify-center rounded-full border border-ink/20 transition-colors hover:border-bronze hover:text-bronze"
+                className="inline-flex h-11 w-11 items-center justify-center border border-ink/20 transition-colors hover:border-bronze hover:text-bronze"
               >
                 <ArrowRight className="h-4 w-4" aria-hidden="true" />
               </button>
@@ -98,15 +98,15 @@ export function Launches({ properties = homeProperties }: { properties?: HomePro
                 className="group block"
                 aria-label={`${property.name}, ${property.categoryLabel}, ${property.area}, ${property.city}`}
               >
-                <div className="relative aspect-[3/4] overflow-hidden bg-secondary">
+                <div className="relative aspect-[4/5] overflow-hidden bg-secondary">
                   <Image
                     src={property.image}
                     alt={`${property.name} in ${property.area}`}
                     fill
                     sizes="(max-width: 640px) 80vw, 440px"
-                    className="object-cover transition-transform duration-700 ease-out group-hover:scale-105"
+                    className="object-cover transition-transform duration-500 ease-out group-hover:scale-[1.06]"
                   />
-                  <span className="absolute right-4 top-1/2 -translate-y-1/2 text-[10px] font-semibold tracking-[0.4em] text-paper uppercase [writing-mode:vertical-rl]">
+                  <span className="absolute bottom-4 left-4 text-[11px] font-semibold tracking-[0.3em] text-paper uppercase [text-shadow:0_1px_12px_rgba(0,0,0,0.65)]">
                     {property.categoryLabel}
                   </span>
                   <span className="absolute left-4 top-4 bg-ink/70 px-3 py-1.5 text-[10px] font-semibold tracking-[0.24em] text-paper uppercase backdrop-blur">
@@ -116,19 +116,13 @@ export function Launches({ properties = homeProperties }: { properties?: HomePro
                     <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
                   </span>
                 </div>
-                <div className="flex items-start justify-between gap-4 pt-5">
-                  <div>
-                    <h3 className="font-display text-xl font-normal tracking-wide uppercase md:text-2xl">
-                      {property.name}
-                    </h3>
-                    <p className="mt-2 flex items-center gap-2 text-sm text-ink/60">
-                      <MapPin className="h-3.5 w-3.5 text-bronze" aria-hidden="true" />
-                      {property.area}, {property.city}
-                    </p>
-                  </div>
-                  <span className="mt-1 shrink-0 text-[10px] font-semibold tracking-[0.28em] text-bronze uppercase">
-                    {property.categoryLabel}
-                  </span>
+                <div className="pt-5">
+                  <h3 className="font-display text-xl font-normal uppercase tracking-[0.18em] md:text-2xl">
+                    {property.name}
+                  </h3>
+                  <p className="mt-2 text-[13px] uppercase tracking-[0.14em] text-ink/55">
+                    {property.area} — {property.city}
+                  </p>
                 </div>
               </Link>
             </motion.article>
