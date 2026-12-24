@@ -7,8 +7,6 @@ import { Launches } from "@/components/home/launches";
 import { PresenceSection } from "@/components/home/presence-section";
 import { ServicesPartners } from "@/components/home/services-partners";
 import { HowItWorks } from "@/components/home/how-it-works";
-import { CategoriesShowcase } from "@/components/home/categories-showcase";
-import { WhyChooseUs } from "@/components/home/why-choose-us";
 import { Testimonials } from "@/components/home/testimonials";
 import {
   homeProperties,
@@ -131,8 +129,6 @@ export default function HomePage() {
         <LaunchesFromApi />
       </Suspense>
       <HowItWorks />
-      <CategoriesShowcase />
-      <WhyChooseUs />
       <DesignShowcase />
       <Suspense fallback={<PresenceSection points={isProduction ? [] : mapPoints} />}>
         <PresenceFromApi />
